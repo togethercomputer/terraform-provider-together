@@ -10,53 +10,55 @@ import (
 )
 
 type BetaClusterModel struct {
-	ID                       types.String                                                    `tfsdk:"id" json:"-,computed"`
-	ClusterID                types.String                                                    `tfsdk:"cluster_id" json:"cluster_id,computed"`
-	ClusterName              types.String                                                    `tfsdk:"cluster_name" json:"cluster_name,required"`
-	CudaVersion              types.String                                                    `tfsdk:"cuda_version" json:"cuda_version,required"`
-	GPUType                  types.String                                                    `tfsdk:"gpu_type" json:"gpu_type,required"`
-	NvidiaDriverVersion      types.String                                                    `tfsdk:"nvidia_driver_version" json:"nvidia_driver_version,required"`
-	Region                   types.String                                                    `tfsdk:"region" json:"region,required"`
-	AutoScale                types.Bool                                                      `tfsdk:"auto_scale" json:"auto_scale,optional,no_refresh"`
-	AutoScaleMaxGPUs         types.Int64                                                     `tfsdk:"auto_scale_max_gpus" json:"auto_scale_max_gpus,optional,no_refresh"`
-	CapacityPoolID           types.String                                                    `tfsdk:"capacity_pool_id" json:"capacity_pool_id,optional"`
-	NumCapacityPoolGPUs      types.Int64                                                     `tfsdk:"num_capacity_pool_gpus" json:"num_capacity_pool_gpus,optional,no_refresh"`
-	ProjectID                types.String                                                    `tfsdk:"project_id" json:"project_id,optional"`
-	ReservationStartTime     timetypes.RFC3339                                               `tfsdk:"reservation_start_time" json:"reservation_start_time,optional" format:"date-time"`
-	SlurmImage               types.String                                                    `tfsdk:"slurm_image" json:"slurm_image,optional,no_refresh"`
-	SlurmShmSizeGib          types.Int64                                                     `tfsdk:"slurm_shm_size_gib" json:"slurm_shm_size_gib,optional"`
-	VolumeID                 types.String                                                    `tfsdk:"volume_id" json:"volume_id,optional,no_refresh"`
-	AcceptanceTestsParams    *BetaClusterAcceptanceTestsParamsModel                          `tfsdk:"acceptance_tests_params" json:"acceptance_tests_params,optional,no_refresh"`
-	OidcConfig               *BetaClusterOidcConfigModel                                     `tfsdk:"oidc_config" json:"oidc_config,optional"`
-	AutoScaled               types.Bool                                                      `tfsdk:"auto_scaled" json:"auto_scaled,computed_optional,no_refresh"`
-	InstallTraefik           types.Bool                                                      `tfsdk:"install_traefik" json:"install_traefik,computed_optional"`
-	NumGPUs                  types.Int64                                                     `tfsdk:"num_gpus" json:"num_gpus,required"`
-	ClusterType              types.String                                                    `tfsdk:"cluster_type" json:"cluster_type,optional"`
-	NumPreemptibleGPUs       types.Int64                                                     `tfsdk:"num_preemptible_gpus" json:"num_preemptible_gpus,optional,no_refresh"`
-	NumReservedGPUs          types.Int64                                                     `tfsdk:"num_reserved_gpus" json:"num_reserved_gpus,optional,no_refresh"`
-	ReservationEndTime       timetypes.RFC3339                                               `tfsdk:"reservation_end_time" json:"reservation_end_time,optional" format:"date-time"`
-	AddOns                   *[]*BetaClusterAddOnsModel                                      `tfsdk:"add_ons" json:"add_ons,optional"`
-	ClusterConfig            *BetaClusterClusterConfigModel                                  `tfsdk:"cluster_config" json:"cluster_config,optional"`
-	AllocatedPreemptibleGPUs types.Int64                                                     `tfsdk:"allocated_preemptible_gpus" json:"allocated_preemptible_gpus,computed"`
-	BillingType              types.String                                                    `tfsdk:"billing_type" json:"billing_type,computed"`
-	ControlPlaneReady        types.Bool                                                      `tfsdk:"control_plane_ready" json:"control_plane_ready,computed"`
-	CreatedAt                timetypes.RFC3339                                               `tfsdk:"created_at" json:"created_at,computed" format:"date-time"`
-	DesiredPreemptibleGPUs   types.Int64                                                     `tfsdk:"desired_preemptible_gpus" json:"desired_preemptible_gpus,computed"`
-	DurationHours            types.Int64                                                     `tfsdk:"duration_hours" json:"duration_hours,computed"`
-	FirstReadyAt             timetypes.RFC3339                                               `tfsdk:"first_ready_at" json:"first_ready_at,computed" format:"date-time"`
-	IsInSubstrate            types.Bool                                                      `tfsdk:"is_in_substrate" json:"is_in_substrate,computed"`
-	KubeConfig               types.String                                                    `tfsdk:"kube_config" json:"kube_config,computed"`
-	MachineClusterID         types.String                                                    `tfsdk:"machine_cluster_id" json:"machine_cluster_id,computed"`
-	NumCPUWorkers            types.Int64                                                     `tfsdk:"num_cpu_workers" json:"num_cpu_workers,computed"`
-	NvidiaDriverVersionID    types.String                                                    `tfsdk:"nvidia_driver_version_id" json:"nvidia_driver_version_id,computed"`
-	OsImage                  types.String                                                    `tfsdk:"os_image" json:"os_image,computed"`
-	Status                   types.String                                                    `tfsdk:"status" json:"status,computed"`
-	UmsOrgID                 types.String                                                    `tfsdk:"ums_org_id" json:"ums_org_id,computed"`
-	UmsProjectID             types.String                                                    `tfsdk:"ums_project_id" json:"ums_project_id,computed"`
-	ControlPlaneNodes        customfield.NestedObjectList[BetaClusterControlPlaneNodesModel] `tfsdk:"control_plane_nodes" json:"control_plane_nodes,computed"`
-	GPUWorkerNodes           customfield.NestedObjectList[BetaClusterGPUWorkerNodesModel]    `tfsdk:"gpu_worker_nodes" json:"gpu_worker_nodes,computed"`
-	PhaseTransitions         customfield.NestedObjectList[BetaClusterPhaseTransitionsModel]  `tfsdk:"phase_transitions" json:"phase_transitions,computed"`
-	Volumes                  customfield.NestedObjectList[BetaClusterVolumesModel]           `tfsdk:"volumes" json:"volumes,computed"`
+	ID                       types.String                                                        `tfsdk:"id" json:"-,computed"`
+	ClusterID                types.String                                                        `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	ClusterName              types.String                                                        `tfsdk:"cluster_name" json:"cluster_name,required"`
+	CudaVersion              types.String                                                        `tfsdk:"cuda_version" json:"cuda_version,required"`
+	GPUType                  types.String                                                        `tfsdk:"gpu_type" json:"gpu_type,required"`
+	NvidiaDriverVersion      types.String                                                        `tfsdk:"nvidia_driver_version" json:"nvidia_driver_version,required"`
+	Region                   types.String                                                        `tfsdk:"region" json:"region,required"`
+	AutoScale                types.Bool                                                          `tfsdk:"auto_scale" json:"auto_scale,optional,no_refresh"`
+	AutoScaleMaxGPUs         types.Int64                                                         `tfsdk:"auto_scale_max_gpus" json:"auto_scale_max_gpus,optional,no_refresh"`
+	CapacityPoolID           types.String                                                        `tfsdk:"capacity_pool_id" json:"capacity_pool_id,optional"`
+	NumCapacityPoolGPUs      types.Int64                                                         `tfsdk:"num_capacity_pool_gpus" json:"num_capacity_pool_gpus,optional,no_refresh"`
+	ProjectID                types.String                                                        `tfsdk:"project_id" json:"project_id,optional"`
+	ReservationStartTime     timetypes.RFC3339                                                   `tfsdk:"reservation_start_time" json:"reservation_start_time,optional" format:"date-time"`
+	SlurmImage               types.String                                                        `tfsdk:"slurm_image" json:"slurm_image,optional,no_refresh"`
+	SlurmShmSizeGib          types.Int64                                                         `tfsdk:"slurm_shm_size_gib" json:"slurm_shm_size_gib,optional"`
+	VolumeID                 types.String                                                        `tfsdk:"volume_id" json:"volume_id,optional,no_refresh"`
+	AcceptanceTestsParams    *BetaClusterAcceptanceTestsParamsModel                              `tfsdk:"acceptance_tests_params" json:"acceptance_tests_params,optional,no_refresh"`
+	OidcConfig               *BetaClusterOidcConfigModel                                         `tfsdk:"oidc_config" json:"oidc_config,optional"`
+	AutoScaled               types.Bool                                                          `tfsdk:"auto_scaled" json:"auto_scaled,computed_optional,no_refresh"`
+	InstallTraefik           types.Bool                                                          `tfsdk:"install_traefik" json:"install_traefik,computed_optional"`
+	NumGPUs                  types.Int64                                                         `tfsdk:"num_gpus" json:"num_gpus,required"`
+	ClusterType              types.String                                                        `tfsdk:"cluster_type" json:"cluster_type,optional"`
+	NumPreemptibleGPUs       types.Int64                                                         `tfsdk:"num_preemptible_gpus" json:"num_preemptible_gpus,optional,no_refresh"`
+	NumReservedGPUs          types.Int64                                                         `tfsdk:"num_reserved_gpus" json:"num_reserved_gpus,optional,no_refresh"`
+	ReservationEndTime       timetypes.RFC3339                                                   `tfsdk:"reservation_end_time" json:"reservation_end_time,optional" format:"date-time"`
+	AddOns                   *[]*BetaClusterAddOnsModel                                          `tfsdk:"add_ons" json:"add_ons,optional"`
+	ClusterConfig            *BetaClusterClusterConfigModel                                      `tfsdk:"cluster_config" json:"cluster_config,optional"`
+	AllocatedPreemptibleGPUs types.Int64                                                         `tfsdk:"allocated_preemptible_gpus" json:"allocated_preemptible_gpus,computed"`
+	BillingType              types.String                                                        `tfsdk:"billing_type" json:"billing_type,computed"`
+	ControlPlaneReady        types.Bool                                                          `tfsdk:"control_plane_ready" json:"control_plane_ready,computed"`
+	CreatedAt                timetypes.RFC3339                                                   `tfsdk:"created_at" json:"created_at,computed" format:"date-time"`
+	DesiredPreemptibleGPUs   types.Int64                                                         `tfsdk:"desired_preemptible_gpus" json:"desired_preemptible_gpus,computed"`
+	DurationHours            types.Int64                                                         `tfsdk:"duration_hours" json:"duration_hours,computed"`
+	FirstReadyAt             timetypes.RFC3339                                                   `tfsdk:"first_ready_at" json:"first_ready_at,computed" format:"date-time"`
+	IsInSubstrate            types.Bool                                                          `tfsdk:"is_in_substrate" json:"is_in_substrate,computed"`
+	KubeConfig               types.String                                                        `tfsdk:"kube_config" json:"kube_config,computed"`
+	MachineClusterID         types.String                                                        `tfsdk:"machine_cluster_id" json:"machine_cluster_id,computed"`
+	NumCPUWorkers            types.Int64                                                         `tfsdk:"num_cpu_workers" json:"num_cpu_workers,computed"`
+	NvidiaDriverVersionID    types.String                                                        `tfsdk:"nvidia_driver_version_id" json:"nvidia_driver_version_id,computed"`
+	OsImage                  types.String                                                        `tfsdk:"os_image" json:"os_image,computed"`
+	Status                   types.String                                                        `tfsdk:"status" json:"status,computed"`
+	UmsOrgID                 types.String                                                        `tfsdk:"ums_org_id" json:"ums_org_id,computed"`
+	UmsProjectID             types.String                                                        `tfsdk:"ums_project_id" json:"ums_project_id,computed"`
+	ControlPlaneNodes        customfield.NestedObjectList[BetaClusterControlPlaneNodesModel]     `tfsdk:"control_plane_nodes" json:"control_plane_nodes,computed"`
+	DeletedGPUWorkerNodes    customfield.NestedObjectList[BetaClusterDeletedGPUWorkerNodesModel] `tfsdk:"deleted_gpu_worker_nodes" json:"deleted_gpu_worker_nodes,computed"`
+	GPUWorkerNodes           customfield.NestedObjectList[BetaClusterGPUWorkerNodesModel]        `tfsdk:"gpu_worker_nodes" json:"gpu_worker_nodes,computed"`
+	NodeLifecycleEvents      customfield.NestedObjectList[BetaClusterNodeLifecycleEventsModel]   `tfsdk:"node_lifecycle_events" json:"node_lifecycle_events,computed"`
+	PhaseTransitions         customfield.NestedObjectList[BetaClusterPhaseTransitionsModel]      `tfsdk:"phase_transitions" json:"phase_transitions,computed"`
+	Volumes                  customfield.NestedObjectList[BetaClusterVolumesModel]               `tfsdk:"volumes" json:"volumes,computed"`
 }
 
 func (m BetaClusterModel) MarshalJSON() (data []byte, err error) {
@@ -162,6 +164,56 @@ type BetaClusterControlPlaneNodesPhaseTransitionsModel struct {
 	TransitionTime timetypes.RFC3339 `tfsdk:"transition_time" json:"transition_time,computed" format:"date-time"`
 }
 
+type BetaClusterDeletedGPUWorkerNodesModel struct {
+	HostName               types.String                                                                        `tfsdk:"host_name" json:"host_name,computed"`
+	MemoryGib              types.Float64                                                                       `tfsdk:"memory_gib" json:"memory_gib,computed"`
+	Networks               customfield.List[types.String]                                                      `tfsdk:"networks" json:"networks,computed"`
+	NodeID                 types.String                                                                        `tfsdk:"node_id" json:"node_id,computed"`
+	NumCPUCores            types.Int64                                                                         `tfsdk:"num_cpu_cores" json:"num_cpu_cores,computed"`
+	NumGPUs                types.Int64                                                                         `tfsdk:"num_gpus" json:"num_gpus,computed"`
+	PhaseTransitions       customfield.NestedObjectList[BetaClusterDeletedGPUWorkerNodesPhaseTransitionsModel] `tfsdk:"phase_transitions" json:"phase_transitions,computed"`
+	Status                 types.String                                                                        `tfsdk:"status" json:"status,computed"`
+	AutoRemediationEnabled types.Bool                                                                          `tfsdk:"auto_remediation_enabled" json:"auto_remediation_enabled,computed"`
+	DeletedAt              timetypes.RFC3339                                                                   `tfsdk:"deleted_at" json:"deleted_at,computed" format:"date-time"`
+	EphemeralStorage       types.String                                                                        `tfsdk:"ephemeral_storage" json:"ephemeral_storage,computed"`
+	IbHcaCount             types.Int64                                                                         `tfsdk:"ib_hca_count" json:"ib_hca_count,computed"`
+	IbHcaType              types.String                                                                        `tfsdk:"ib_hca_type" json:"ib_hca_type,computed"`
+	InstanceID             types.String                                                                        `tfsdk:"instance_id" json:"instance_id,computed"`
+	LatestRemediation      customfield.NestedObject[BetaClusterDeletedGPUWorkerNodesLatestRemediationModel]    `tfsdk:"latest_remediation" json:"latest_remediation,computed"`
+	MarkedForDeletion      types.Bool                                                                          `tfsdk:"marked_for_deletion" json:"marked_for_deletion,computed"`
+	NvswitchCount          types.Int64                                                                         `tfsdk:"nvswitch_count" json:"nvswitch_count,computed"`
+	NvswitchType           types.String                                                                        `tfsdk:"nvswitch_type" json:"nvswitch_type,computed"`
+	PublicIpv4             types.String                                                                        `tfsdk:"public_ipv4" json:"public_ipv4,computed"`
+	SlurmWorkerHostname    types.String                                                                        `tfsdk:"slurm_worker_hostname" json:"slurm_worker_hostname,computed"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesPhaseTransitionsModel struct {
+	Phase          types.String      `tfsdk:"phase" json:"phase,computed"`
+	TransitionTime timetypes.RFC3339 `tfsdk:"transition_time" json:"transition_time,computed" format:"date-time"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesLatestRemediationModel struct {
+	ID                        types.String      `tfsdk:"id" json:"id,computed"`
+	ClusterID                 types.String      `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	InstanceID                types.String      `tfsdk:"instance_id" json:"instance_id,computed"`
+	Mode                      types.String      `tfsdk:"mode" json:"mode,computed"`
+	State                     types.String      `tfsdk:"state" json:"state,computed"`
+	Trigger                   types.String      `tfsdk:"trigger" json:"trigger,computed"`
+	ActiveHealthCheckRunID    types.String      `tfsdk:"active_health_check_run_id" json:"active_health_check_run_id,computed"`
+	CreateTime                timetypes.RFC3339 `tfsdk:"create_time" json:"create_time,computed" format:"date-time"`
+	EndTime                   timetypes.RFC3339 `tfsdk:"end_time" json:"end_time,computed" format:"date-time"`
+	ErrorMessage              types.String      `tfsdk:"error_message" json:"error_message,computed"`
+	InstanceName              types.String      `tfsdk:"instance_name" json:"instance_name,computed"`
+	PassiveHealthCheckEventID types.String      `tfsdk:"passive_health_check_event_id" json:"passive_health_check_event_id,computed"`
+	Reason                    types.String      `tfsdk:"reason" json:"reason,computed"`
+	RequestedBy               types.String      `tfsdk:"requested_by" json:"requested_by,computed"`
+	ReviewComment             types.String      `tfsdk:"review_comment" json:"review_comment,computed"`
+	ReviewTime                timetypes.RFC3339 `tfsdk:"review_time" json:"review_time,computed" format:"date-time"`
+	ReviewedBy                types.String      `tfsdk:"reviewed_by" json:"reviewed_by,computed"`
+	StartTime                 timetypes.RFC3339 `tfsdk:"start_time" json:"start_time,computed" format:"date-time"`
+	UpdateTime                timetypes.RFC3339 `tfsdk:"update_time" json:"update_time,computed" format:"date-time"`
+}
+
 type BetaClusterGPUWorkerNodesModel struct {
 	HostName               types.String                                                                 `tfsdk:"host_name" json:"host_name,computed"`
 	MemoryGib              types.Float64                                                                `tfsdk:"memory_gib" json:"memory_gib,computed"`
@@ -172,6 +224,7 @@ type BetaClusterGPUWorkerNodesModel struct {
 	PhaseTransitions       customfield.NestedObjectList[BetaClusterGPUWorkerNodesPhaseTransitionsModel] `tfsdk:"phase_transitions" json:"phase_transitions,computed"`
 	Status                 types.String                                                                 `tfsdk:"status" json:"status,computed"`
 	AutoRemediationEnabled types.Bool                                                                   `tfsdk:"auto_remediation_enabled" json:"auto_remediation_enabled,computed"`
+	DeletedAt              timetypes.RFC3339                                                            `tfsdk:"deleted_at" json:"deleted_at,computed" format:"date-time"`
 	EphemeralStorage       types.String                                                                 `tfsdk:"ephemeral_storage" json:"ephemeral_storage,computed"`
 	IbHcaCount             types.Int64                                                                  `tfsdk:"ib_hca_count" json:"ib_hca_count,computed"`
 	IbHcaType              types.String                                                                 `tfsdk:"ib_hca_type" json:"ib_hca_type,computed"`
@@ -209,6 +262,13 @@ type BetaClusterGPUWorkerNodesLatestRemediationModel struct {
 	ReviewedBy                types.String      `tfsdk:"reviewed_by" json:"reviewed_by,computed"`
 	StartTime                 timetypes.RFC3339 `tfsdk:"start_time" json:"start_time,computed" format:"date-time"`
 	UpdateTime                timetypes.RFC3339 `tfsdk:"update_time" json:"update_time,computed" format:"date-time"`
+}
+
+type BetaClusterNodeLifecycleEventsModel struct {
+	Message   types.String      `tfsdk:"message" json:"message,computed"`
+	NodeID    types.String      `tfsdk:"node_id" json:"node_id,computed"`
+	Reason    types.String      `tfsdk:"reason" json:"reason,computed"`
+	Timestamp timetypes.RFC3339 `tfsdk:"timestamp" json:"timestamp,computed" format:"date-time"`
 }
 
 type BetaClusterPhaseTransitionsModel struct {

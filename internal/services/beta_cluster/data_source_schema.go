@@ -360,6 +360,218 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 					},
 				},
 			},
+			"deleted_gpu_worker_nodes": schema.ListNestedAttribute{
+				Description: "GPU worker nodes retained after they left the live data plane. These are separate from gpu_worker_nodes and must not be counted as live capacity.",
+				Computed:    true,
+				CustomType:  customfield.NewNestedObjectListType[BetaClusterDeletedGPUWorkerNodesDataSourceModel](ctx),
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"host_name": schema.StringAttribute{
+							Computed: true,
+						},
+						"memory_gib": schema.Float64Attribute{
+							Computed: true,
+						},
+						"networks": schema.ListAttribute{
+							Computed:    true,
+							CustomType:  customfield.NewListType[types.String](ctx),
+							ElementType: types.StringType,
+						},
+						"node_id": schema.StringAttribute{
+							Computed: true,
+						},
+						"num_cpu_cores": schema.Int64Attribute{
+							Computed: true,
+						},
+						"num_gpus": schema.Int64Attribute{
+							Computed: true,
+						},
+						"phase_transitions": schema.ListNestedAttribute{
+							Description: "Phase transition history for this GPU worker node.",
+							Computed:    true,
+							CustomType:  customfield.NewNestedObjectListType[BetaClusterDeletedGPUWorkerNodesPhaseTransitionsDataSourceModel](ctx),
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"phase": schema.StringAttribute{
+										Description: "Node phase.\nAvailable values: \"NODE_PHASE_PENDING\", \"NODE_PHASE_SCHEDULING\", \"NODE_PHASE_BOOTING\", \"NODE_PHASE_BOOTSTRAPPING\", \"NODE_PHASE_RUNNING\", \"NODE_PHASE_SUCCEEDED\", \"NODE_PHASE_FAILED\", \"NODE_PHASE_PAUSED\".",
+										Computed:    true,
+										Validators: []validator.String{
+											stringvalidator.OneOfCaseInsensitive(
+												"NODE_PHASE_PENDING",
+												"NODE_PHASE_SCHEDULING",
+												"NODE_PHASE_BOOTING",
+												"NODE_PHASE_BOOTSTRAPPING",
+												"NODE_PHASE_RUNNING",
+												"NODE_PHASE_SUCCEEDED",
+												"NODE_PHASE_FAILED",
+												"NODE_PHASE_PAUSED",
+											),
+										},
+									},
+									"transition_time": schema.StringAttribute{
+										Description: "Timestamp when the phase transition occurred.",
+										Computed:    true,
+										CustomType:  timetypes.RFC3339Type{},
+									},
+								},
+							},
+						},
+						"status": schema.StringAttribute{
+							Computed: true,
+						},
+						"auto_remediation_enabled": schema.BoolAttribute{
+							Description: "Whether auto-remediation is enabled for this node's instance.",
+							Computed:    true,
+						},
+						"deleted_at": schema.StringAttribute{
+							Description: "Timestamp when the node left the live data plane. Only set for deleted_gpu_worker_nodes.",
+							Computed:    true,
+							CustomType:  timetypes.RFC3339Type{},
+						},
+						"ephemeral_storage": schema.StringAttribute{
+							Description: "Ephemeral storage size, such as 1Ti.",
+							Computed:    true,
+						},
+						"ib_hca_count": schema.Int64Attribute{
+							Description: "Number of InfiniBand HCAs.",
+							Computed:    true,
+						},
+						"ib_hca_type": schema.StringAttribute{
+							Description: "InfiniBand HCA type.",
+							Computed:    true,
+						},
+						"instance_id": schema.StringAttribute{
+							Computed: true,
+						},
+						"latest_remediation": schema.SingleNestedAttribute{
+							Description: "Remediation represents a node remediation request for an instance.\nAn instance can have multiple remediations over time (e.g., failed attempts followed by retries).",
+							Computed:    true,
+							CustomType:  customfield.NewNestedObjectType[BetaClusterDeletedGPUWorkerNodesLatestRemediationDataSourceModel](ctx),
+							Attributes: map[string]schema.Attribute{
+								"id": schema.StringAttribute{
+									Computed: true,
+								},
+								"cluster_id": schema.StringAttribute{
+									Computed: true,
+								},
+								"instance_id": schema.StringAttribute{
+									Computed: true,
+								},
+								"mode": schema.StringAttribute{
+									Description: "Remediation mode specifies how the remediation should be performed.\n\n- `REMEDIATION_MODE_VM_ONLY`: Deletes the VM and provisions a new one on any available host.\n- `REMEDIATION_MODE_HOST_AWARE`: Cordons the host, deletes the VM, and provisions a new one on a different host.\nAvailable values: \"REMEDIATION_MODE_VM_ONLY\", \"REMEDIATION_MODE_HOST_AWARE\", \"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT\", \"REMEDIATION_MODE_REBOOT_VM\".",
+									Computed:    true,
+									Validators: []validator.String{
+										stringvalidator.OneOfCaseInsensitive(
+											"REMEDIATION_MODE_VM_ONLY",
+											"REMEDIATION_MODE_HOST_AWARE",
+											"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT",
+											"REMEDIATION_MODE_REBOOT_VM",
+										),
+									},
+								},
+								"state": schema.StringAttribute{
+									Description: "RemediationState represents the lifecycle state of a remediation.\n\n- `PENDING_APPROVAL`: Awaiting approval before processing can begin.\n- `PENDING`: Approved and queued for processing.\n- `RUNNING`: Actively being processed.\n- `SUCCEEDED`: Successfully completed.\n- `FAILED`: Failed with an error.\n- `CANCELLED`: Cancelled by user or system.\n- `AUTO_RESOLVED`: The underlying issue was automatically resolved before processing.\nAvailable values: \"PENDING_APPROVAL\", \"PENDING\", \"RUNNING\", \"SUCCEEDED\", \"FAILED\", \"CANCELLED\", \"AUTO_RESOLVED\".",
+									Computed:    true,
+									Validators: []validator.String{
+										stringvalidator.OneOfCaseInsensitive(
+											"PENDING_APPROVAL",
+											"PENDING",
+											"RUNNING",
+											"SUCCEEDED",
+											"FAILED",
+											"CANCELLED",
+											"AUTO_RESOLVED",
+										),
+									},
+								},
+								"trigger": schema.StringAttribute{
+									Description: "RemediationTrigger specifies how the remediation was triggered.\n\n- `REMEDIATION_TRIGGER_MANUAL`: A user-initiated remediation (either via web UI or API call).\n- `REMEDIATION_TRIGGER_AUTOMATED`: A system-initiated remediation that requires approval.\nAvailable values: \"REMEDIATION_TRIGGER_MANUAL\", \"REMEDIATION_TRIGGER_AUTOMATED\".",
+									Computed:    true,
+									Validators: []validator.String{
+										stringvalidator.OneOfCaseInsensitive("REMEDIATION_TRIGGER_MANUAL", "REMEDIATION_TRIGGER_AUTOMATED"),
+									},
+								},
+								"active_health_check_run_id": schema.StringAttribute{
+									Description: "Active health check run ID (UUID) that triggered this remediation.",
+									Computed:    true,
+								},
+								"create_time": schema.StringAttribute{
+									Description: "When the remediation was created.",
+									Computed:    true,
+									CustomType:  timetypes.RFC3339Type{},
+								},
+								"end_time": schema.StringAttribute{
+									Description: "When the remediation completed.",
+									Computed:    true,
+									CustomType:  timetypes.RFC3339Type{},
+								},
+								"error_message": schema.StringAttribute{
+									Description: "Error message if the remediation failed.",
+									Computed:    true,
+								},
+								"instance_name": schema.StringAttribute{
+									Description: "Display name of the targeted instance.",
+									Computed:    true,
+								},
+								"passive_health_check_event_id": schema.StringAttribute{
+									Description: "Passive health check event ID that triggered this remediation.",
+									Computed:    true,
+								},
+								"reason": schema.StringAttribute{
+									Description: "User-provided reason for the remediation.",
+									Computed:    true,
+								},
+								"requested_by": schema.StringAttribute{
+									Description: "Who requested the remediation.",
+									Computed:    true,
+								},
+								"review_comment": schema.StringAttribute{
+									Description: "Review comment.",
+									Computed:    true,
+								},
+								"review_time": schema.StringAttribute{
+									Description: "When the remediation was reviewed.",
+									Computed:    true,
+									CustomType:  timetypes.RFC3339Type{},
+								},
+								"reviewed_by": schema.StringAttribute{
+									Description: "Who reviewed the remediation.",
+									Computed:    true,
+								},
+								"start_time": schema.StringAttribute{
+									Description: "When processing started.",
+									Computed:    true,
+									CustomType:  timetypes.RFC3339Type{},
+								},
+								"update_time": schema.StringAttribute{
+									Description: "When the remediation was last updated.",
+									Computed:    true,
+									CustomType:  timetypes.RFC3339Type{},
+								},
+							},
+						},
+						"marked_for_deletion": schema.BoolAttribute{
+							Description: "Whether this node is marked for deletion by the operator.",
+							Computed:    true,
+						},
+						"nvswitch_count": schema.Int64Attribute{
+							Description: "Number of NVSwitches.",
+							Computed:    true,
+						},
+						"nvswitch_type": schema.StringAttribute{
+							Description: "NVSwitch type.",
+							Computed:    true,
+						},
+						"public_ipv4": schema.StringAttribute{
+							Description: "Public IPv4 address of the GPU worker node.",
+							Computed:    true,
+						},
+						"slurm_worker_hostname": schema.StringAttribute{
+							Computed: true,
+						},
+					},
+				},
+			},
 			"gpu_worker_nodes": schema.ListNestedAttribute{
 				Computed:   true,
 				CustomType: customfield.NewNestedObjectListType[BetaClusterGPUWorkerNodesDataSourceModel](ctx),
@@ -421,6 +633,11 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						"auto_remediation_enabled": schema.BoolAttribute{
 							Description: "Whether auto-remediation is enabled for this node's instance.",
 							Computed:    true,
+						},
+						"deleted_at": schema.StringAttribute{
+							Description: "Timestamp when the node left the live data plane. Only set for deleted_gpu_worker_nodes.",
+							Computed:    true,
+							CustomType:  timetypes.RFC3339Type{},
 						},
 						"ephemeral_storage": schema.StringAttribute{
 							Description: "Ephemeral storage size, such as 1Ti.",
@@ -562,6 +779,32 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						},
 						"slurm_worker_hostname": schema.StringAttribute{
 							Computed: true,
+						},
+					},
+				},
+			},
+			"node_lifecycle_events": schema.ListNestedAttribute{
+				Description: "Recent node lifecycle events such as scale-up, scale-down, and preemption. Combine these with live and deleted node lists to render the cluster timeline.",
+				Computed:    true,
+				CustomType:  customfield.NewNestedObjectListType[BetaClusterNodeLifecycleEventsDataSourceModel](ctx),
+				NestedObject: schema.NestedAttributeObject{
+					Attributes: map[string]schema.Attribute{
+						"message": schema.StringAttribute{
+							Description: "Human-readable lifecycle event message.",
+							Computed:    true,
+						},
+						"node_id": schema.StringAttribute{
+							Description: "Tenant node name this lifecycle event applies to.",
+							Computed:    true,
+						},
+						"reason": schema.StringAttribute{
+							Description: "Lifecycle event reason, for example TogetherScaledUp, TogetherScaledDown, or TogetherPreempted.",
+							Computed:    true,
+						},
+						"timestamp": schema.StringAttribute{
+							Description: "Event timestamp.",
+							Computed:    true,
+							CustomType:  timetypes.RFC3339Type{},
 						},
 					},
 				},
