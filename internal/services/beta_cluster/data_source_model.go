@@ -26,8 +26,10 @@ type BetaClusterDataSourceModel struct {
 	IsInSubstrate            types.Bool                                                                    `tfsdk:"is_in_substrate" json:"is_in_substrate,computed"`
 	KubeConfig               types.String                                                                  `tfsdk:"kube_config" json:"kube_config,computed"`
 	MachineClusterID         types.String                                                                  `tfsdk:"machine_cluster_id" json:"machine_cluster_id,computed"`
+	NumCapacityPoolGPUs      types.Int64                                                                   `tfsdk:"num_capacity_pool_gpus" json:"num_capacity_pool_gpus,computed"`
 	NumCPUWorkers            types.Int64                                                                   `tfsdk:"num_cpu_workers" json:"num_cpu_workers,computed"`
 	NumGPUs                  types.Int64                                                                   `tfsdk:"num_gpus" json:"num_gpus,computed"`
+	NumReservedGPUs          types.Int64                                                                   `tfsdk:"num_reserved_gpus" json:"num_reserved_gpus,computed"`
 	NvidiaDriverVersion      types.String                                                                  `tfsdk:"nvidia_driver_version" json:"nvidia_driver_version,computed"`
 	NvidiaDriverVersionID    types.String                                                                  `tfsdk:"nvidia_driver_version_id" json:"nvidia_driver_version_id,computed"`
 	OsImage                  types.String                                                                  `tfsdk:"os_image" json:"os_image,computed"`
@@ -87,6 +89,7 @@ type BetaClusterClusterConfigDataSourceModel struct {
 	Ingress                    customfield.NestedObject[BetaClusterClusterConfigIngressDataSourceModel]             `tfsdk:"ingress" json:"ingress,computed"`
 	JumphostEnabled            types.Bool                                                                           `tfsdk:"jumphost_enabled" json:"jumphost_enabled,computed"`
 	KubernetesDashboardEnabled types.Bool                                                                           `tfsdk:"kubernetes_dashboard_enabled" json:"kubernetes_dashboard_enabled,computed"`
+	NetworkOperatorVersion     types.String                                                                         `tfsdk:"network_operator_version" json:"network_operator_version,computed"`
 	Observability              customfield.NestedObject[BetaClusterClusterConfigObservabilityDataSourceModel]       `tfsdk:"observability" json:"observability,computed"`
 	SlurmStartupScripts        customfield.NestedObject[BetaClusterClusterConfigSlurmStartupScriptsDataSourceModel] `tfsdk:"slurm_startup_scripts" json:"slurm_startup_scripts,computed"`
 }

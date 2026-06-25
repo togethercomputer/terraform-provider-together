@@ -83,11 +83,6 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Optional:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
-			"num_capacity_pool_gpus": schema.Int64Attribute{
-				Description:   "Number of GPUs to allocate from the capacity pool. Must be a multiple of 8 and not exceed num_gpus.",
-				Optional:      true,
-				PlanModifiers: []planmodifier.Int64{int64planmodifier.RequiresReplace()},
-			},
 			"project_id": schema.StringAttribute{
 				Description:   "Project ID for the cluster. If not set, the project from the request context is used.",
 				Optional:      true,
@@ -154,6 +149,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						Description: "Skip NCCL single-node acceptance test.",
 						Optional:    true,
 					},
+					"storage_skipped": schema.BoolAttribute{
+						Description: "Skip storage-performance acceptance test.",
+						Optional:    true,
+					},
 				},
 				PlanModifiers: []planmodifier.Object{objectplanmodifier.RequiresReplace()},
 			},
@@ -216,6 +215,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive("KUBERNETES", "SLURM"),
 				},
+			},
+			"num_capacity_pool_gpus": schema.Int64Attribute{
+				Description: "Number of GPUs to allocate from the capacity pool. Must be a multiple of 8 and not exceed num_gpus.",
+				Optional:    true,
 			},
 			"num_preemptible_gpus": schema.Int64Attribute{
 				Description: "Number of preemptible GPUs to request alongside on-demand capacity. Must be a multiple of 8. Preemptible nodes are cheaper but may be reclaimed when on-demand capacity is needed elsewhere; the system fulfills this asynchronously and surfaces the actual count in allocated_preemptible_gpus.",
@@ -299,6 +302,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"kubernetes_dashboard_enabled": schema.BoolAttribute{
 						Optional: true,
+					},
+					"network_operator_version": schema.StringAttribute{
+						Description: "NVIDIA Network Operator chart/version for the tenant cluster (e.g. v24.7.0). When omitted, a service default is applied.",
+						Optional:    true,
 					},
 					"observability": schema.SingleNestedAttribute{
 						Optional: true,

@@ -48,6 +48,7 @@ resource "together_beta_cluster" "example_beta_cluster" {
     gpu_burn_skipped = true
     nccl_multi_node_skipped = true
     nccl_single_node_skipped = true
+    storage_skipped = true
   }
   add_ons = [{
     add_on_type = "add_on_type"
@@ -73,6 +74,7 @@ resource "together_beta_cluster" "example_beta_cluster" {
     }
     jumphost_enabled = true
     kubernetes_dashboard_enabled = true
+    network_operator_version = "network_operator_version"
     observability = {
       enabled = true
     }

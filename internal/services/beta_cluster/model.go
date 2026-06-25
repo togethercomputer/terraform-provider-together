@@ -20,7 +20,6 @@ type BetaClusterModel struct {
 	AutoScale                types.Bool                                                          `tfsdk:"auto_scale" json:"auto_scale,optional,no_refresh"`
 	AutoScaleMaxGPUs         types.Int64                                                         `tfsdk:"auto_scale_max_gpus" json:"auto_scale_max_gpus,optional,no_refresh"`
 	CapacityPoolID           types.String                                                        `tfsdk:"capacity_pool_id" json:"capacity_pool_id,optional"`
-	NumCapacityPoolGPUs      types.Int64                                                         `tfsdk:"num_capacity_pool_gpus" json:"num_capacity_pool_gpus,optional,no_refresh"`
 	ProjectID                types.String                                                        `tfsdk:"project_id" json:"project_id,optional"`
 	ReservationStartTime     timetypes.RFC3339                                                   `tfsdk:"reservation_start_time" json:"reservation_start_time,optional" format:"date-time"`
 	SlurmImage               types.String                                                        `tfsdk:"slurm_image" json:"slurm_image,optional,no_refresh"`
@@ -32,8 +31,9 @@ type BetaClusterModel struct {
 	InstallTraefik           types.Bool                                                          `tfsdk:"install_traefik" json:"install_traefik,computed_optional"`
 	NumGPUs                  types.Int64                                                         `tfsdk:"num_gpus" json:"num_gpus,required"`
 	ClusterType              types.String                                                        `tfsdk:"cluster_type" json:"cluster_type,optional"`
+	NumCapacityPoolGPUs      types.Int64                                                         `tfsdk:"num_capacity_pool_gpus" json:"num_capacity_pool_gpus,optional"`
 	NumPreemptibleGPUs       types.Int64                                                         `tfsdk:"num_preemptible_gpus" json:"num_preemptible_gpus,optional,no_refresh"`
-	NumReservedGPUs          types.Int64                                                         `tfsdk:"num_reserved_gpus" json:"num_reserved_gpus,optional,no_refresh"`
+	NumReservedGPUs          types.Int64                                                         `tfsdk:"num_reserved_gpus" json:"num_reserved_gpus,optional"`
 	ReservationEndTime       timetypes.RFC3339                                                   `tfsdk:"reservation_end_time" json:"reservation_end_time,optional" format:"date-time"`
 	AddOns                   *[]*BetaClusterAddOnsModel                                          `tfsdk:"add_ons" json:"add_ons,optional"`
 	ClusterConfig            *BetaClusterClusterConfigModel                                      `tfsdk:"cluster_config" json:"cluster_config,optional"`
@@ -89,6 +89,7 @@ type BetaClusterAcceptanceTestsParamsModel struct {
 	GPUBurnSkipped        types.Bool   `tfsdk:"gpu_burn_skipped" json:"gpu_burn_skipped,optional"`
 	NcclMultiNodeSkipped  types.Bool   `tfsdk:"nccl_multi_node_skipped" json:"nccl_multi_node_skipped,optional"`
 	NcclSingleNodeSkipped types.Bool   `tfsdk:"nccl_single_node_skipped" json:"nccl_single_node_skipped,optional"`
+	StorageSkipped        types.Bool   `tfsdk:"storage_skipped" json:"storage_skipped,optional"`
 }
 
 type BetaClusterOidcConfigModel struct {
@@ -126,6 +127,7 @@ type BetaClusterClusterConfigModel struct {
 	Ingress                    *BetaClusterClusterConfigIngressModel             `tfsdk:"ingress" json:"ingress,optional"`
 	JumphostEnabled            types.Bool                                        `tfsdk:"jumphost_enabled" json:"jumphost_enabled,optional"`
 	KubernetesDashboardEnabled types.Bool                                        `tfsdk:"kubernetes_dashboard_enabled" json:"kubernetes_dashboard_enabled,optional"`
+	NetworkOperatorVersion     types.String                                      `tfsdk:"network_operator_version" json:"network_operator_version,optional"`
 	Observability              *BetaClusterClusterConfigObservabilityModel       `tfsdk:"observability" json:"observability,optional"`
 	SlurmStartupScripts        *BetaClusterClusterConfigSlurmStartupScriptsModel `tfsdk:"slurm_startup_scripts" json:"slurm_startup_scripts,optional"`
 }

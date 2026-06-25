@@ -102,12 +102,20 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				Description: "ID of the machine cluster backing this GPU cluster.",
 				Computed:    true,
 			},
+			"num_capacity_pool_gpus": schema.Int64Attribute{
+				Description: "Number of GPUs to draw from a capacity pool. A component of the overall num_gpus, alongside num_reserved_gpus.",
+				Computed:    true,
+			},
 			"num_cpu_workers": schema.Int64Attribute{
 				Description: "Number of CPU-only worker nodes in the cluster.",
 				Computed:    true,
 			},
 			"num_gpus": schema.Int64Attribute{
 				Computed: true,
+			},
+			"num_reserved_gpus": schema.Int64Attribute{
+				Description: "Number of prepaid reserved GPUs for this cluster. A component of the overall num_gpus, alongside num_capacity_pool_gpus.",
+				Computed:    true,
 			},
 			"nvidia_driver_version": schema.StringAttribute{
 				Computed: true,
@@ -253,6 +261,10 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 					},
 					"kubernetes_dashboard_enabled": schema.BoolAttribute{
 						Computed: true,
+					},
+					"network_operator_version": schema.StringAttribute{
+						Description: "NVIDIA Network Operator chart/version for the tenant cluster (e.g. v24.7.0). When omitted, a service default is applied.",
+						Computed:    true,
 					},
 					"observability": schema.SingleNestedAttribute{
 						Computed:   true,
