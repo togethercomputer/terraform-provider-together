@@ -182,8 +182,9 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 							Computed: true,
 						},
 						"config": schema.SingleNestedAttribute{
-							Computed:   true,
-							CustomType: customfield.NewNestedObjectType[BetaClusterAddOnsConfigDataSourceModel](ctx),
+							Description: "Configuration for a cluster add-on.",
+							Computed:    true,
+							CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsConfigDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"dashboard": schema.SingleNestedAttribute{
 									Computed:   true,
@@ -203,14 +204,26 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										},
 									},
 								},
+								"torchpass": schema.SingleNestedAttribute{
+									Description: "Configuration for the Model Aware TorchPass add-on.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsConfigTorchpassDataSourceModel](ctx),
+									Attributes: map[string]schema.Attribute{
+										"enabled": schema.BoolAttribute{
+											Description: "Whether to enable the Model Aware TorchPass add-on.",
+											Computed:    true,
+										},
+									},
+								},
 							},
 						},
 						"name": schema.StringAttribute{
 							Computed: true,
 						},
 						"state": schema.SingleNestedAttribute{
-							Computed:   true,
-							CustomType: customfield.NewNestedObjectType[BetaClusterAddOnsStateDataSourceModel](ctx),
+							Description: "State for a cluster add-on.",
+							Computed:    true,
+							CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsStateDataSourceModel](ctx),
 							Attributes: map[string]schema.Attribute{
 								"dashboard": schema.SingleNestedAttribute{
 									Computed:   true,
@@ -221,6 +234,12 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:   true,
 									CustomType: customfield.NewNestedObjectType[BetaClusterAddOnsStateIngressDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{},
+								},
+								"torchpass": schema.SingleNestedAttribute{
+									Description: "State for the Model Aware TorchPass add-on.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsStateTorchpassDataSourceModel](ctx),
+									Attributes:  map[string]schema.Attribute{},
 								},
 							},
 						},
@@ -309,6 +328,10 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								Computed:    true,
 							},
 						},
+					},
+					"ssh_ca_enabled": schema.BoolAttribute{
+						Description: "Whether this cluster uses a per-cluster SSH certificate authority for OIDC-signed SSH access.",
+						Computed:    true,
 					},
 				},
 			},

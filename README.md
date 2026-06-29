@@ -60,6 +60,9 @@ resource "together_beta_cluster" "example_beta_cluster" {
       ingress = {
         enabled = true
       }
+      torchpass = {
+        enabled = true
+      }
     }
   }]
   auto_scale = true
@@ -87,6 +90,7 @@ resource "together_beta_cluster" "example_beta_cluster" {
       worker_epilog = "worker_epilog"
       worker_prolog = "worker_prolog"
     }
+    ssh_ca_enabled = true
   }
   cluster_type = "KUBERNETES"
   install_traefik = true

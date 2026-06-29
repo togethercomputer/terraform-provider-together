@@ -62,6 +62,7 @@ type BetaClusterAddOnsDataSourceModel struct {
 type BetaClusterAddOnsConfigDataSourceModel struct {
 	Dashboard customfield.NestedObject[BetaClusterAddOnsConfigDashboardDataSourceModel] `tfsdk:"dashboard" json:"dashboard,computed"`
 	Ingress   customfield.NestedObject[BetaClusterAddOnsConfigIngressDataSourceModel]   `tfsdk:"ingress" json:"ingress,computed"`
+	Torchpass customfield.NestedObject[BetaClusterAddOnsConfigTorchpassDataSourceModel] `tfsdk:"torchpass" json:"torchpass,computed"`
 }
 
 type BetaClusterAddOnsConfigDashboardDataSourceModel struct {
@@ -72,15 +73,23 @@ type BetaClusterAddOnsConfigIngressDataSourceModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
 }
 
+type BetaClusterAddOnsConfigTorchpassDataSourceModel struct {
+	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
+}
+
 type BetaClusterAddOnsStateDataSourceModel struct {
 	Dashboard customfield.NestedObject[BetaClusterAddOnsStateDashboardDataSourceModel] `tfsdk:"dashboard" json:"dashboard,computed"`
 	Ingress   customfield.NestedObject[BetaClusterAddOnsStateIngressDataSourceModel]   `tfsdk:"ingress" json:"ingress,computed"`
+	Torchpass customfield.NestedObject[BetaClusterAddOnsStateTorchpassDataSourceModel] `tfsdk:"torchpass" json:"torchpass,computed"`
 }
 
 type BetaClusterAddOnsStateDashboardDataSourceModel struct {
 }
 
 type BetaClusterAddOnsStateIngressDataSourceModel struct {
+}
+
+type BetaClusterAddOnsStateTorchpassDataSourceModel struct {
 }
 
 type BetaClusterClusterConfigDataSourceModel struct {
@@ -92,6 +101,7 @@ type BetaClusterClusterConfigDataSourceModel struct {
 	NetworkOperatorVersion     types.String                                                                         `tfsdk:"network_operator_version" json:"network_operator_version,computed"`
 	Observability              customfield.NestedObject[BetaClusterClusterConfigObservabilityDataSourceModel]       `tfsdk:"observability" json:"observability,computed"`
 	SlurmStartupScripts        customfield.NestedObject[BetaClusterClusterConfigSlurmStartupScriptsDataSourceModel] `tfsdk:"slurm_startup_scripts" json:"slurm_startup_scripts,computed"`
+	SSHCaEnabled               types.Bool                                                                           `tfsdk:"ssh_ca_enabled" json:"ssh_ca_enabled,computed"`
 }
 
 type BetaClusterClusterConfigIngressDataSourceModel struct {

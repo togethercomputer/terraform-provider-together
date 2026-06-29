@@ -111,6 +111,7 @@ type BetaClusterAddOnsModel struct {
 type BetaClusterAddOnsConfigModel struct {
 	Dashboard *BetaClusterAddOnsConfigDashboardModel `tfsdk:"dashboard" json:"dashboard,optional"`
 	Ingress   *BetaClusterAddOnsConfigIngressModel   `tfsdk:"ingress" json:"ingress,optional"`
+	Torchpass *BetaClusterAddOnsConfigTorchpassModel `tfsdk:"torchpass" json:"torchpass,optional"`
 }
 
 type BetaClusterAddOnsConfigDashboardModel struct {
@@ -118,6 +119,10 @@ type BetaClusterAddOnsConfigDashboardModel struct {
 }
 
 type BetaClusterAddOnsConfigIngressModel struct {
+	Enabled types.Bool `tfsdk:"enabled" json:"enabled,optional"`
+}
+
+type BetaClusterAddOnsConfigTorchpassModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,optional"`
 }
 
@@ -130,6 +135,7 @@ type BetaClusterClusterConfigModel struct {
 	NetworkOperatorVersion     types.String                                      `tfsdk:"network_operator_version" json:"network_operator_version,optional"`
 	Observability              *BetaClusterClusterConfigObservabilityModel       `tfsdk:"observability" json:"observability,optional"`
 	SlurmStartupScripts        *BetaClusterClusterConfigSlurmStartupScriptsModel `tfsdk:"slurm_startup_scripts" json:"slurm_startup_scripts,optional"`
+	SSHCaEnabled               types.Bool                                        `tfsdk:"ssh_ca_enabled" json:"ssh_ca_enabled,optional"`
 }
 
 type BetaClusterClusterConfigIngressModel struct {

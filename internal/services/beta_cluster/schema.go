@@ -239,7 +239,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"add_on_type": schema.StringAttribute{
-							Description: "Type of add-on. Valid values: 'dashboard', 'ingress'.",
+							Description: "Type of add-on. Valid values: 'dashboard', 'ingress', 'torchpass'.",
 							Required:    true,
 						},
 						"name": schema.StringAttribute{
@@ -247,7 +247,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 							Required:    true,
 						},
 						"config": schema.SingleNestedAttribute{
-							Optional: true,
+							Description: "Configuration for a cluster add-on.",
+							Optional:    true,
 							Attributes: map[string]schema.Attribute{
 								"dashboard": schema.SingleNestedAttribute{
 									Optional: true,
@@ -262,6 +263,16 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 									Attributes: map[string]schema.Attribute{
 										"enabled": schema.BoolAttribute{
 											Optional: true,
+										},
+									},
+								},
+								"torchpass": schema.SingleNestedAttribute{
+									Description: "Configuration for the Model Aware TorchPass add-on.",
+									Optional:    true,
+									Attributes: map[string]schema.Attribute{
+										"enabled": schema.BoolAttribute{
+											Description: "Whether to enable the Model Aware TorchPass add-on.",
+											Optional:    true,
 										},
 									},
 								},
@@ -348,6 +359,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 								Optional:    true,
 							},
 						},
+					},
+					"ssh_ca_enabled": schema.BoolAttribute{
+						Description: "Whether this cluster uses a per-cluster SSH certificate authority for OIDC-signed SSH access.",
+						Optional:    true,
 					},
 				},
 			},
