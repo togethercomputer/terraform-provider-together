@@ -167,25 +167,39 @@ type BetaClusterDeletedGPUWorkerNodesPhaseTransitionsDataSourceModel struct {
 }
 
 type BetaClusterDeletedGPUWorkerNodesLatestRemediationDataSourceModel struct {
-	ID                        types.String      `tfsdk:"id" json:"id,computed"`
-	ClusterID                 types.String      `tfsdk:"cluster_id" json:"cluster_id,computed"`
-	InstanceID                types.String      `tfsdk:"instance_id" json:"instance_id,computed"`
-	Mode                      types.String      `tfsdk:"mode" json:"mode,computed"`
-	State                     types.String      `tfsdk:"state" json:"state,computed"`
-	Trigger                   types.String      `tfsdk:"trigger" json:"trigger,computed"`
-	ActiveHealthCheckRunID    types.String      `tfsdk:"active_health_check_run_id" json:"active_health_check_run_id,computed"`
-	CreateTime                timetypes.RFC3339 `tfsdk:"create_time" json:"create_time,computed" format:"date-time"`
-	EndTime                   timetypes.RFC3339 `tfsdk:"end_time" json:"end_time,computed" format:"date-time"`
-	ErrorMessage              types.String      `tfsdk:"error_message" json:"error_message,computed"`
-	InstanceName              types.String      `tfsdk:"instance_name" json:"instance_name,computed"`
-	PassiveHealthCheckEventID types.String      `tfsdk:"passive_health_check_event_id" json:"passive_health_check_event_id,computed"`
-	Reason                    types.String      `tfsdk:"reason" json:"reason,computed"`
-	RequestedBy               types.String      `tfsdk:"requested_by" json:"requested_by,computed"`
-	ReviewComment             types.String      `tfsdk:"review_comment" json:"review_comment,computed"`
-	ReviewTime                timetypes.RFC3339 `tfsdk:"review_time" json:"review_time,computed" format:"date-time"`
-	ReviewedBy                types.String      `tfsdk:"reviewed_by" json:"reviewed_by,computed"`
-	StartTime                 timetypes.RFC3339 `tfsdk:"start_time" json:"start_time,computed" format:"date-time"`
-	UpdateTime                timetypes.RFC3339 `tfsdk:"update_time" json:"update_time,computed" format:"date-time"`
+	ID                        types.String                                                                                               `tfsdk:"id" json:"id,computed"`
+	ClusterID                 types.String                                                                                               `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	InstanceID                types.String                                                                                               `tfsdk:"instance_id" json:"instance_id,computed"`
+	Mode                      types.String                                                                                               `tfsdk:"mode" json:"mode,computed"`
+	State                     types.String                                                                                               `tfsdk:"state" json:"state,computed"`
+	Trigger                   types.String                                                                                               `tfsdk:"trigger" json:"trigger,computed"`
+	ActiveHealthCheckRunID    types.String                                                                                               `tfsdk:"active_health_check_run_id" json:"active_health_check_run_id,computed"`
+	CreateTime                timetypes.RFC3339                                                                                          `tfsdk:"create_time" json:"create_time,computed" format:"date-time"`
+	EndTime                   timetypes.RFC3339                                                                                          `tfsdk:"end_time" json:"end_time,computed" format:"date-time"`
+	ErrorMessage              types.String                                                                                               `tfsdk:"error_message" json:"error_message,computed"`
+	InstanceName              types.String                                                                                               `tfsdk:"instance_name" json:"instance_name,computed"`
+	LinkedAlerts              customfield.NestedObjectList[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsDataSourceModel] `tfsdk:"linked_alerts" json:"linked_alerts,computed"`
+	PassiveHealthCheckEventID types.String                                                                                               `tfsdk:"passive_health_check_event_id" json:"passive_health_check_event_id,computed"`
+	Reason                    types.String                                                                                               `tfsdk:"reason" json:"reason,computed"`
+	RequestedBy               types.String                                                                                               `tfsdk:"requested_by" json:"requested_by,computed"`
+	ReviewComment             types.String                                                                                               `tfsdk:"review_comment" json:"review_comment,computed"`
+	ReviewTime                timetypes.RFC3339                                                                                          `tfsdk:"review_time" json:"review_time,computed" format:"date-time"`
+	ReviewedBy                types.String                                                                                               `tfsdk:"reviewed_by" json:"reviewed_by,computed"`
+	StartTime                 timetypes.RFC3339                                                                                          `tfsdk:"start_time" json:"start_time,computed" format:"date-time"`
+	UpdateTime                timetypes.RFC3339                                                                                          `tfsdk:"update_time" json:"update_time,computed" format:"date-time"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsDataSourceModel struct {
+	AlertName                 types.String                  `tfsdk:"alert_name" json:"alert_name,computed"`
+	Annotations               customfield.Map[types.String] `tfsdk:"annotations" json:"annotations,computed"`
+	ClusterID                 types.String                  `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	PassiveHealthCheckAlertID types.String                  `tfsdk:"passive_health_check_alert_id" json:"passive_health_check_alert_id,computed"`
+	Severity                  types.String                  `tfsdk:"severity" json:"severity,computed"`
+	StartedAt                 timetypes.RFC3339             `tfsdk:"started_at" json:"started_at,computed" format:"date-time"`
+	TargetVm                  types.String                  `tfsdk:"target_vm" json:"target_vm,computed"`
+	InstanceID                types.String                  `tfsdk:"instance_id" json:"instance_id,computed"`
+	NodeRemediationIntentID   types.String                  `tfsdk:"node_remediation_intent_id" json:"node_remediation_intent_id,computed"`
+	ResolvedAt                timetypes.RFC3339             `tfsdk:"resolved_at" json:"resolved_at,computed" format:"date-time"`
 }
 
 type BetaClusterGPUWorkerNodesDataSourceModel struct {
@@ -217,25 +231,39 @@ type BetaClusterGPUWorkerNodesPhaseTransitionsDataSourceModel struct {
 }
 
 type BetaClusterGPUWorkerNodesLatestRemediationDataSourceModel struct {
-	ID                        types.String      `tfsdk:"id" json:"id,computed"`
-	ClusterID                 types.String      `tfsdk:"cluster_id" json:"cluster_id,computed"`
-	InstanceID                types.String      `tfsdk:"instance_id" json:"instance_id,computed"`
-	Mode                      types.String      `tfsdk:"mode" json:"mode,computed"`
-	State                     types.String      `tfsdk:"state" json:"state,computed"`
-	Trigger                   types.String      `tfsdk:"trigger" json:"trigger,computed"`
-	ActiveHealthCheckRunID    types.String      `tfsdk:"active_health_check_run_id" json:"active_health_check_run_id,computed"`
-	CreateTime                timetypes.RFC3339 `tfsdk:"create_time" json:"create_time,computed" format:"date-time"`
-	EndTime                   timetypes.RFC3339 `tfsdk:"end_time" json:"end_time,computed" format:"date-time"`
-	ErrorMessage              types.String      `tfsdk:"error_message" json:"error_message,computed"`
-	InstanceName              types.String      `tfsdk:"instance_name" json:"instance_name,computed"`
-	PassiveHealthCheckEventID types.String      `tfsdk:"passive_health_check_event_id" json:"passive_health_check_event_id,computed"`
-	Reason                    types.String      `tfsdk:"reason" json:"reason,computed"`
-	RequestedBy               types.String      `tfsdk:"requested_by" json:"requested_by,computed"`
-	ReviewComment             types.String      `tfsdk:"review_comment" json:"review_comment,computed"`
-	ReviewTime                timetypes.RFC3339 `tfsdk:"review_time" json:"review_time,computed" format:"date-time"`
-	ReviewedBy                types.String      `tfsdk:"reviewed_by" json:"reviewed_by,computed"`
-	StartTime                 timetypes.RFC3339 `tfsdk:"start_time" json:"start_time,computed" format:"date-time"`
-	UpdateTime                timetypes.RFC3339 `tfsdk:"update_time" json:"update_time,computed" format:"date-time"`
+	ID                        types.String                                                                                        `tfsdk:"id" json:"id,computed"`
+	ClusterID                 types.String                                                                                        `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	InstanceID                types.String                                                                                        `tfsdk:"instance_id" json:"instance_id,computed"`
+	Mode                      types.String                                                                                        `tfsdk:"mode" json:"mode,computed"`
+	State                     types.String                                                                                        `tfsdk:"state" json:"state,computed"`
+	Trigger                   types.String                                                                                        `tfsdk:"trigger" json:"trigger,computed"`
+	ActiveHealthCheckRunID    types.String                                                                                        `tfsdk:"active_health_check_run_id" json:"active_health_check_run_id,computed"`
+	CreateTime                timetypes.RFC3339                                                                                   `tfsdk:"create_time" json:"create_time,computed" format:"date-time"`
+	EndTime                   timetypes.RFC3339                                                                                   `tfsdk:"end_time" json:"end_time,computed" format:"date-time"`
+	ErrorMessage              types.String                                                                                        `tfsdk:"error_message" json:"error_message,computed"`
+	InstanceName              types.String                                                                                        `tfsdk:"instance_name" json:"instance_name,computed"`
+	LinkedAlerts              customfield.NestedObjectList[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsDataSourceModel] `tfsdk:"linked_alerts" json:"linked_alerts,computed"`
+	PassiveHealthCheckEventID types.String                                                                                        `tfsdk:"passive_health_check_event_id" json:"passive_health_check_event_id,computed"`
+	Reason                    types.String                                                                                        `tfsdk:"reason" json:"reason,computed"`
+	RequestedBy               types.String                                                                                        `tfsdk:"requested_by" json:"requested_by,computed"`
+	ReviewComment             types.String                                                                                        `tfsdk:"review_comment" json:"review_comment,computed"`
+	ReviewTime                timetypes.RFC3339                                                                                   `tfsdk:"review_time" json:"review_time,computed" format:"date-time"`
+	ReviewedBy                types.String                                                                                        `tfsdk:"reviewed_by" json:"reviewed_by,computed"`
+	StartTime                 timetypes.RFC3339                                                                                   `tfsdk:"start_time" json:"start_time,computed" format:"date-time"`
+	UpdateTime                timetypes.RFC3339                                                                                   `tfsdk:"update_time" json:"update_time,computed" format:"date-time"`
+}
+
+type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsDataSourceModel struct {
+	AlertName                 types.String                  `tfsdk:"alert_name" json:"alert_name,computed"`
+	Annotations               customfield.Map[types.String] `tfsdk:"annotations" json:"annotations,computed"`
+	ClusterID                 types.String                  `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	PassiveHealthCheckAlertID types.String                  `tfsdk:"passive_health_check_alert_id" json:"passive_health_check_alert_id,computed"`
+	Severity                  types.String                  `tfsdk:"severity" json:"severity,computed"`
+	StartedAt                 timetypes.RFC3339             `tfsdk:"started_at" json:"started_at,computed" format:"date-time"`
+	TargetVm                  types.String                  `tfsdk:"target_vm" json:"target_vm,computed"`
+	InstanceID                types.String                  `tfsdk:"instance_id" json:"instance_id,computed"`
+	NodeRemediationIntentID   types.String                  `tfsdk:"node_remediation_intent_id" json:"node_remediation_intent_id,computed"`
+	ResolvedAt                timetypes.RFC3339             `tfsdk:"resolved_at" json:"resolved_at,computed" format:"date-time"`
 }
 
 type BetaClusterNodeLifecycleEventsDataSourceModel struct {

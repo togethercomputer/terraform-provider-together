@@ -664,6 +664,66 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 									Description: "Display name of the targeted instance.",
 									Computed:    true,
 								},
+								"linked_alerts": schema.ListNestedAttribute{
+									Description: "Passive health check alerts linked to this remediation, including resolved alerts.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectListType[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsModel](ctx),
+									NestedObject: schema.NestedAttributeObject{
+										Attributes: map[string]schema.Attribute{
+											"alert_name": schema.StringAttribute{
+												Description: "Alertmanager alert name.",
+												Computed:    true,
+											},
+											"annotations": schema.MapAttribute{
+												Description: "Alertmanager annotations as key-value strings.",
+												Computed:    true,
+												CustomType:  customfield.NewMapType[types.String](ctx),
+												ElementType: types.StringType,
+											},
+											"cluster_id": schema.StringAttribute{
+												Description: "Cluster UUID the alert was raised against.",
+												Computed:    true,
+											},
+											"passive_health_check_alert_id": schema.StringAttribute{
+												Description: "Primary key UUID for the passive health check alert.",
+												Computed:    true,
+											},
+											"severity": schema.StringAttribute{
+												Description: "Canonical severity tier for the alert.\nAvailable values: \"PHC_SEVERITY_INFO\", \"PHC_SEVERITY_WARNING\", \"PHC_SEVERITY_CRITICAL\".",
+												Computed:    true,
+												Validators: []validator.String{
+													stringvalidator.OneOfCaseInsensitive(
+														"PHC_SEVERITY_INFO",
+														"PHC_SEVERITY_WARNING",
+														"PHC_SEVERITY_CRITICAL",
+													),
+												},
+											},
+											"started_at": schema.StringAttribute{
+												Description: "Time when the underlying alert first fired.",
+												Computed:    true,
+												CustomType:  timetypes.RFC3339Type{},
+											},
+											"target_vm": schema.StringAttribute{
+												Description: "VM name extracted from the Alertmanager labels.",
+												Computed:    true,
+											},
+											"instance_id": schema.StringAttribute{
+												Description: "Resolved instance UUID. Empty until the alert is joined to an instance.",
+												Computed:    true,
+											},
+											"node_remediation_intent_id": schema.StringAttribute{
+												Description: "Remediation intent UUID attached to this alert, if any.",
+												Computed:    true,
+											},
+											"resolved_at": schema.StringAttribute{
+												Description: "Time when the underlying alert resolved. Empty while the alert is firing.",
+												Computed:    true,
+												CustomType:  timetypes.RFC3339Type{},
+											},
+										},
+									},
+								},
 								"passive_health_check_event_id": schema.StringAttribute{
 									Description: "Passive health check event ID that triggered this remediation.",
 									Computed:    true,
@@ -874,6 +934,66 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 								"instance_name": schema.StringAttribute{
 									Description: "Display name of the targeted instance.",
 									Computed:    true,
+								},
+								"linked_alerts": schema.ListNestedAttribute{
+									Description: "Passive health check alerts linked to this remediation, including resolved alerts.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectListType[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsModel](ctx),
+									NestedObject: schema.NestedAttributeObject{
+										Attributes: map[string]schema.Attribute{
+											"alert_name": schema.StringAttribute{
+												Description: "Alertmanager alert name.",
+												Computed:    true,
+											},
+											"annotations": schema.MapAttribute{
+												Description: "Alertmanager annotations as key-value strings.",
+												Computed:    true,
+												CustomType:  customfield.NewMapType[types.String](ctx),
+												ElementType: types.StringType,
+											},
+											"cluster_id": schema.StringAttribute{
+												Description: "Cluster UUID the alert was raised against.",
+												Computed:    true,
+											},
+											"passive_health_check_alert_id": schema.StringAttribute{
+												Description: "Primary key UUID for the passive health check alert.",
+												Computed:    true,
+											},
+											"severity": schema.StringAttribute{
+												Description: "Canonical severity tier for the alert.\nAvailable values: \"PHC_SEVERITY_INFO\", \"PHC_SEVERITY_WARNING\", \"PHC_SEVERITY_CRITICAL\".",
+												Computed:    true,
+												Validators: []validator.String{
+													stringvalidator.OneOfCaseInsensitive(
+														"PHC_SEVERITY_INFO",
+														"PHC_SEVERITY_WARNING",
+														"PHC_SEVERITY_CRITICAL",
+													),
+												},
+											},
+											"started_at": schema.StringAttribute{
+												Description: "Time when the underlying alert first fired.",
+												Computed:    true,
+												CustomType:  timetypes.RFC3339Type{},
+											},
+											"target_vm": schema.StringAttribute{
+												Description: "VM name extracted from the Alertmanager labels.",
+												Computed:    true,
+											},
+											"instance_id": schema.StringAttribute{
+												Description: "Resolved instance UUID. Empty until the alert is joined to an instance.",
+												Computed:    true,
+											},
+											"node_remediation_intent_id": schema.StringAttribute{
+												Description: "Remediation intent UUID attached to this alert, if any.",
+												Computed:    true,
+											},
+											"resolved_at": schema.StringAttribute{
+												Description: "Time when the underlying alert resolved. Empty while the alert is firing.",
+												Computed:    true,
+												CustomType:  timetypes.RFC3339Type{},
+											},
+										},
+									},
 								},
 								"passive_health_check_event_id": schema.StringAttribute{
 									Description: "Passive health check event ID that triggered this remediation.",
