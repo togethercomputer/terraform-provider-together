@@ -14,6 +14,7 @@ type BetaClusterStorageModel struct {
 	Region                 types.String `tfsdk:"region" json:"region,required,no_refresh"`
 	VolumeName             types.String `tfsdk:"volume_name" json:"volume_name,required"`
 	IsLifecycleIndependent types.Bool   `tfsdk:"is_lifecycle_independent" json:"is_lifecycle_independent,optional,no_refresh"`
+	ProjectID              types.String `tfsdk:"project_id" json:"project_id,optional,no_refresh"`
 	SizeTib                types.Int64  `tfsdk:"size_tib" json:"size_tib,required"`
 	Status                 types.String `tfsdk:"status" json:"status,computed"`
 }

@@ -44,6 +44,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Optional:      true,
 				PlanModifiers: []planmodifier.Bool{boolplanmodifier.RequiresReplace()},
 			},
+			"project_id": schema.StringAttribute{
+				Description:   "Project ID that will own the volume. When omitted, the caller's default project is used.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
 			"size_tib": schema.Int64Attribute{
 				Description: "Volume size in whole tebibytes (TiB).",
 				Required:    true,

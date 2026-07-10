@@ -609,7 +609,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 									Computed: true,
 								},
 								"mode": schema.StringAttribute{
-									Description: "Remediation mode specifies how the remediation should be performed.\n\n- `REMEDIATION_MODE_VM_ONLY`: Deletes the VM and provisions a new one on any available host.\n- `REMEDIATION_MODE_HOST_AWARE`: Cordons the host, deletes the VM, and provisions a new one on a different host.\nAvailable values: \"REMEDIATION_MODE_VM_ONLY\", \"REMEDIATION_MODE_HOST_AWARE\", \"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT\", \"REMEDIATION_MODE_REBOOT_VM\".",
+									Description: "Remediation mode specifies how the remediation should be performed.\n\n- `REMEDIATION_MODE_VM_ONLY`: Deletes the VM and provisions a new one on any available host.\n- `REMEDIATION_MODE_HOST_AWARE`: Cordons the host, deletes the VM, and provisions a new one on a different host.\n- `REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT`: Evicts the VM without provisioning a replacement.\n- `REMEDIATION_MODE_REBOOT_VM`: Reboots the VM in place.\n- `REMEDIATION_MODE_HOST_POWER_CYCLE`: Cordons and power-cycles the bare-metal host while preserving host and node identity.\nAvailable values: \"REMEDIATION_MODE_VM_ONLY\", \"REMEDIATION_MODE_HOST_AWARE\", \"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT\", \"REMEDIATION_MODE_REBOOT_VM\", \"REMEDIATION_MODE_HOST_POWER_CYCLE\".",
 									Computed:    true,
 									Validators: []validator.String{
 										stringvalidator.OneOfCaseInsensitive(
@@ -617,11 +617,12 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 											"REMEDIATION_MODE_HOST_AWARE",
 											"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT",
 											"REMEDIATION_MODE_REBOOT_VM",
+											"REMEDIATION_MODE_HOST_POWER_CYCLE",
 										),
 									},
 								},
 								"state": schema.StringAttribute{
-									Description: "RemediationState represents the lifecycle state of a remediation.\n\n- `PENDING_APPROVAL`: Awaiting approval before processing can begin.\n- `PENDING`: Approved and queued for processing.\n- `RUNNING`: Actively being processed.\n- `SUCCEEDED`: Successfully completed.\n- `FAILED`: Failed with an error.\n- `CANCELLED`: Cancelled by user or system.\n- `AUTO_RESOLVED`: The underlying issue was automatically resolved before processing.\nAvailable values: \"PENDING_APPROVAL\", \"PENDING\", \"RUNNING\", \"SUCCEEDED\", \"FAILED\", \"CANCELLED\", \"AUTO_RESOLVED\".",
+									Description: "RemediationState represents the lifecycle state of a remediation.\n\n- `PENDING_APPROVAL`: Awaiting approval before processing can begin.\n- `PENDING`: Approved and queued for processing.\n- `RUNNING`: Actively being processed.\n- `SUCCEEDED`: Successfully completed.\n- `FAILED`: Failed with an error.\n- `CANCELLED`: Cancelled by user or system.\n- `AUTO_RESOLVED`: The underlying issue was automatically resolved before processing.\n- `QUARANTINING`: Cordoning or preparing the host before remediation.\n- `QUARANTINED`: Host has been cordoned or isolated for remediation.\nAvailable values: \"PENDING_APPROVAL\", \"PENDING\", \"RUNNING\", \"SUCCEEDED\", \"FAILED\", \"CANCELLED\", \"AUTO_RESOLVED\", \"QUARANTINING\", \"QUARANTINED\".",
 									Computed:    true,
 									Validators: []validator.String{
 										stringvalidator.OneOfCaseInsensitive(
@@ -632,6 +633,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 											"FAILED",
 											"CANCELLED",
 											"AUTO_RESOLVED",
+											"QUARANTINING",
+											"QUARANTINED",
 										),
 									},
 								},
@@ -880,7 +883,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 									Computed: true,
 								},
 								"mode": schema.StringAttribute{
-									Description: "Remediation mode specifies how the remediation should be performed.\n\n- `REMEDIATION_MODE_VM_ONLY`: Deletes the VM and provisions a new one on any available host.\n- `REMEDIATION_MODE_HOST_AWARE`: Cordons the host, deletes the VM, and provisions a new one on a different host.\nAvailable values: \"REMEDIATION_MODE_VM_ONLY\", \"REMEDIATION_MODE_HOST_AWARE\", \"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT\", \"REMEDIATION_MODE_REBOOT_VM\".",
+									Description: "Remediation mode specifies how the remediation should be performed.\n\n- `REMEDIATION_MODE_VM_ONLY`: Deletes the VM and provisions a new one on any available host.\n- `REMEDIATION_MODE_HOST_AWARE`: Cordons the host, deletes the VM, and provisions a new one on a different host.\n- `REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT`: Evicts the VM without provisioning a replacement.\n- `REMEDIATION_MODE_REBOOT_VM`: Reboots the VM in place.\n- `REMEDIATION_MODE_HOST_POWER_CYCLE`: Cordons and power-cycles the bare-metal host while preserving host and node identity.\nAvailable values: \"REMEDIATION_MODE_VM_ONLY\", \"REMEDIATION_MODE_HOST_AWARE\", \"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT\", \"REMEDIATION_MODE_REBOOT_VM\", \"REMEDIATION_MODE_HOST_POWER_CYCLE\".",
 									Computed:    true,
 									Validators: []validator.String{
 										stringvalidator.OneOfCaseInsensitive(
@@ -888,11 +891,12 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 											"REMEDIATION_MODE_HOST_AWARE",
 											"REMEDIATION_MODE_EVICT_WITHOUT_REPLACEMENT",
 											"REMEDIATION_MODE_REBOOT_VM",
+											"REMEDIATION_MODE_HOST_POWER_CYCLE",
 										),
 									},
 								},
 								"state": schema.StringAttribute{
-									Description: "RemediationState represents the lifecycle state of a remediation.\n\n- `PENDING_APPROVAL`: Awaiting approval before processing can begin.\n- `PENDING`: Approved and queued for processing.\n- `RUNNING`: Actively being processed.\n- `SUCCEEDED`: Successfully completed.\n- `FAILED`: Failed with an error.\n- `CANCELLED`: Cancelled by user or system.\n- `AUTO_RESOLVED`: The underlying issue was automatically resolved before processing.\nAvailable values: \"PENDING_APPROVAL\", \"PENDING\", \"RUNNING\", \"SUCCEEDED\", \"FAILED\", \"CANCELLED\", \"AUTO_RESOLVED\".",
+									Description: "RemediationState represents the lifecycle state of a remediation.\n\n- `PENDING_APPROVAL`: Awaiting approval before processing can begin.\n- `PENDING`: Approved and queued for processing.\n- `RUNNING`: Actively being processed.\n- `SUCCEEDED`: Successfully completed.\n- `FAILED`: Failed with an error.\n- `CANCELLED`: Cancelled by user or system.\n- `AUTO_RESOLVED`: The underlying issue was automatically resolved before processing.\n- `QUARANTINING`: Cordoning or preparing the host before remediation.\n- `QUARANTINED`: Host has been cordoned or isolated for remediation.\nAvailable values: \"PENDING_APPROVAL\", \"PENDING\", \"RUNNING\", \"SUCCEEDED\", \"FAILED\", \"CANCELLED\", \"AUTO_RESOLVED\", \"QUARANTINING\", \"QUARANTINED\".",
 									Computed:    true,
 									Validators: []validator.String{
 										stringvalidator.OneOfCaseInsensitive(
@@ -903,6 +907,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 											"FAILED",
 											"CANCELLED",
 											"AUTO_RESOLVED",
+											"QUARANTINING",
+											"QUARANTINED",
 										),
 									},
 								},
