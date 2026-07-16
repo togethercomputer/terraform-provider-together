@@ -30,8 +30,9 @@ type TogetherProvider struct {
 
 // TogetherProviderModel describes the provider data model.
 type TogetherProviderModel struct {
-	BaseURL types.String `tfsdk:"base_url" json:"base_url,optional"`
-	APIKey  types.String `tfsdk:"api_key" json:"api_key,optional"`
+	BaseURL   types.String `tfsdk:"base_url" json:"base_url,optional"`
+	ProjectID types.String `tfsdk:"project_id" json:"project_id,optional"`
+	APIKey    types.String `tfsdk:"api_key" json:"api_key,optional"`
 }
 
 func (p *TogetherProvider) Metadata(ctx context.Context, req provider.MetadataRequest, resp *provider.MetadataResponse) {
@@ -45,6 +46,9 @@ func ProviderSchema(ctx context.Context) schema.Schema {
 			"base_url": schema.StringAttribute{
 				Description: "Set the base url that the provider connects to.",
 				Optional:    true,
+			},
+			"project_id": schema.StringAttribute{
+				Optional: true,
 			},
 			"api_key": schema.StringAttribute{
 				Optional: true,
@@ -69,6 +73,12 @@ func (p *TogetherProvider) Configure(ctx context.Context, req provider.Configure
 		opts = append(opts, option.WithBaseURL(data.BaseURL.ValueString()))
 	} else if o, ok := os.LookupEnv("TOGETHER_BASE_URL"); ok {
 		opts = append(opts, option.WithBaseURL(o))
+	}
+
+	if !data.ProjectID.IsNull() && !data.ProjectID.IsUnknown() {
+		opts = append(opts, option.WithProjectID(data.ProjectID.ValueString()))
+	} else if o, ok := os.LookupEnv("TOGETHER_PROJECT_ID"); ok {
+		opts = append(opts, option.WithProjectID(o))
 	}
 
 	if !data.APIKey.IsNull() && !data.APIKey.IsUnknown() {

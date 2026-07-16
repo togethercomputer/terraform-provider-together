@@ -29,6 +29,8 @@ terraform {
 
 # Initialize the provider
 provider "together" {
+  # Together project ID
+  project_id = "My Project ID" # or set TOGETHER_PROJECT_ID env variable
   api_key = "My API Key" # or set TOGETHER_API_KEY env variable
 }
 
@@ -127,9 +129,10 @@ refer to the full documentation on [the Terraform Registry](https://registry.ter
 When you initialize the provider, the following options are supported. It is recommended to use environment variables for sensitive values like access tokens.
 If an environment variable is provided, then the option does not need to be set in the terraform source.
 
-| Property | Environment variable | Required | Default value |
-| -------- | -------------------- | -------- | ------------- |
-| api_key  | `TOGETHER_API_KEY`   | true     | —             |
+| Property   | Environment variable  | Required | Default value |
+| ---------- | --------------------- | -------- | ------------- |
+| api_key    | `TOGETHER_API_KEY`    | true     | —             |
+| project_id | `TOGETHER_PROJECT_ID` | false    | —             |
 
 ## Semantic versioning
 
