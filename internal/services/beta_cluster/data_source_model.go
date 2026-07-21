@@ -61,11 +61,16 @@ type BetaClusterAddOnsDataSourceModel struct {
 
 type BetaClusterAddOnsConfigDataSourceModel struct {
 	Dashboard customfield.NestedObject[BetaClusterAddOnsConfigDashboardDataSourceModel] `tfsdk:"dashboard" json:"dashboard,computed"`
+	Headlamp  customfield.NestedObject[BetaClusterAddOnsConfigHeadlampDataSourceModel]  `tfsdk:"headlamp" json:"headlamp,computed"`
 	Ingress   customfield.NestedObject[BetaClusterAddOnsConfigIngressDataSourceModel]   `tfsdk:"ingress" json:"ingress,computed"`
 	Torchpass customfield.NestedObject[BetaClusterAddOnsConfigTorchpassDataSourceModel] `tfsdk:"torchpass" json:"torchpass,computed"`
 }
 
 type BetaClusterAddOnsConfigDashboardDataSourceModel struct {
+	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
+}
+
+type BetaClusterAddOnsConfigHeadlampDataSourceModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
 }
 
@@ -79,11 +84,15 @@ type BetaClusterAddOnsConfigTorchpassDataSourceModel struct {
 
 type BetaClusterAddOnsStateDataSourceModel struct {
 	Dashboard customfield.NestedObject[BetaClusterAddOnsStateDashboardDataSourceModel] `tfsdk:"dashboard" json:"dashboard,computed"`
+	Headlamp  customfield.NestedObject[BetaClusterAddOnsStateHeadlampDataSourceModel]  `tfsdk:"headlamp" json:"headlamp,computed"`
 	Ingress   customfield.NestedObject[BetaClusterAddOnsStateIngressDataSourceModel]   `tfsdk:"ingress" json:"ingress,computed"`
 	Torchpass customfield.NestedObject[BetaClusterAddOnsStateTorchpassDataSourceModel] `tfsdk:"torchpass" json:"torchpass,computed"`
 }
 
 type BetaClusterAddOnsStateDashboardDataSourceModel struct {
+}
+
+type BetaClusterAddOnsStateHeadlampDataSourceModel struct {
 }
 
 type BetaClusterAddOnsStateIngressDataSourceModel struct {

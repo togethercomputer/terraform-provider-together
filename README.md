@@ -59,6 +59,9 @@ resource "together_beta_cluster" "example_beta_cluster" {
       dashboard = {
         enabled = true
       }
+      headlamp = {
+        enabled = true
+      }
       ingress = {
         enabled = true
       }

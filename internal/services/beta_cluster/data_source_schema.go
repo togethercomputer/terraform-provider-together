@@ -195,6 +195,17 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										},
 									},
 								},
+								"headlamp": schema.SingleNestedAttribute{
+									Description: "Configuration for the Headlamp Kubernetes dashboard add-on.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsConfigHeadlampDataSourceModel](ctx),
+									Attributes: map[string]schema.Attribute{
+										"enabled": schema.BoolAttribute{
+											Description: "Whether to enable the Headlamp Kubernetes dashboard add-on.",
+											Computed:    true,
+										},
+									},
+								},
 								"ingress": schema.SingleNestedAttribute{
 									Computed:   true,
 									CustomType: customfield.NewNestedObjectType[BetaClusterAddOnsConfigIngressDataSourceModel](ctx),
@@ -229,6 +240,12 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:   true,
 									CustomType: customfield.NewNestedObjectType[BetaClusterAddOnsStateDashboardDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{},
+								},
+								"headlamp": schema.SingleNestedAttribute{
+									Description: "State for the Headlamp Kubernetes dashboard add-on.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsStateHeadlampDataSourceModel](ctx),
+									Attributes:  map[string]schema.Attribute{},
 								},
 								"ingress": schema.SingleNestedAttribute{
 									Computed:   true,

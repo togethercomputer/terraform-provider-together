@@ -110,11 +110,16 @@ type BetaClusterAddOnsModel struct {
 
 type BetaClusterAddOnsConfigModel struct {
 	Dashboard *BetaClusterAddOnsConfigDashboardModel `tfsdk:"dashboard" json:"dashboard,optional"`
+	Headlamp  *BetaClusterAddOnsConfigHeadlampModel  `tfsdk:"headlamp" json:"headlamp,optional"`
 	Ingress   *BetaClusterAddOnsConfigIngressModel   `tfsdk:"ingress" json:"ingress,optional"`
 	Torchpass *BetaClusterAddOnsConfigTorchpassModel `tfsdk:"torchpass" json:"torchpass,optional"`
 }
 
 type BetaClusterAddOnsConfigDashboardModel struct {
+	Enabled types.Bool `tfsdk:"enabled" json:"enabled,optional"`
+}
+
+type BetaClusterAddOnsConfigHeadlampModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,optional"`
 }
 

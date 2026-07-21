@@ -258,6 +258,16 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 										},
 									},
 								},
+								"headlamp": schema.SingleNestedAttribute{
+									Description: "Configuration for the Headlamp Kubernetes dashboard add-on.",
+									Optional:    true,
+									Attributes: map[string]schema.Attribute{
+										"enabled": schema.BoolAttribute{
+											Description: "Whether to enable the Headlamp Kubernetes dashboard add-on.",
+											Optional:    true,
+										},
+									},
+								},
 								"ingress": schema.SingleNestedAttribute{
 									Optional: true,
 									Attributes: map[string]schema.Attribute{
