@@ -112,6 +112,7 @@ type BetaClusterAddOnsConfigModel struct {
 	Dashboard *BetaClusterAddOnsConfigDashboardModel `tfsdk:"dashboard" json:"dashboard,optional"`
 	Headlamp  *BetaClusterAddOnsConfigHeadlampModel  `tfsdk:"headlamp" json:"headlamp,optional"`
 	Ingress   *BetaClusterAddOnsConfigIngressModel   `tfsdk:"ingress" json:"ingress,optional"`
+	SlurmWeb  *BetaClusterAddOnsConfigSlurmWebModel  `tfsdk:"slurm_web" json:"slurm_web,optional"`
 	Torchpass *BetaClusterAddOnsConfigTorchpassModel `tfsdk:"torchpass" json:"torchpass,optional"`
 }
 
@@ -124,6 +125,10 @@ type BetaClusterAddOnsConfigHeadlampModel struct {
 }
 
 type BetaClusterAddOnsConfigIngressModel struct {
+	Enabled types.Bool `tfsdk:"enabled" json:"enabled,optional"`
+}
+
+type BetaClusterAddOnsConfigSlurmWebModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,optional"`
 }
 

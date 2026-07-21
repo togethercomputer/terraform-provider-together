@@ -28,6 +28,9 @@ resource "together_beta_cluster" "example_beta_cluster" {
       ingress = {
         enabled = true
       }
+      slurm_web = {
+        enabled = true
+      }
       torchpass = {
         enabled = true
       }

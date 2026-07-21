@@ -276,6 +276,16 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 										},
 									},
 								},
+								"slurm_web": schema.SingleNestedAttribute{
+									Description: "Configuration for the Slurm Web add-on.",
+									Optional:    true,
+									Attributes: map[string]schema.Attribute{
+										"enabled": schema.BoolAttribute{
+											Description: "Whether to enable the Slurm Web add-on.",
+											Optional:    true,
+										},
+									},
+								},
 								"torchpass": schema.SingleNestedAttribute{
 									Description: "Configuration for the Model Aware TorchPass add-on.",
 									Optional:    true,

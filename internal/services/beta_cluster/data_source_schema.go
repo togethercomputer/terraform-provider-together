@@ -215,6 +215,17 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 										},
 									},
 								},
+								"slurm_web": schema.SingleNestedAttribute{
+									Description: "Configuration for the Slurm Web add-on.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsConfigSlurmWebDataSourceModel](ctx),
+									Attributes: map[string]schema.Attribute{
+										"enabled": schema.BoolAttribute{
+											Description: "Whether to enable the Slurm Web add-on.",
+											Computed:    true,
+										},
+									},
+								},
 								"torchpass": schema.SingleNestedAttribute{
 									Description: "Configuration for the Model Aware TorchPass add-on.",
 									Computed:    true,
@@ -251,6 +262,12 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 									Computed:   true,
 									CustomType: customfield.NewNestedObjectType[BetaClusterAddOnsStateIngressDataSourceModel](ctx),
 									Attributes: map[string]schema.Attribute{},
+								},
+								"slurm_web": schema.SingleNestedAttribute{
+									Description: "State for the Slurm Web add-on.",
+									Computed:    true,
+									CustomType:  customfield.NewNestedObjectType[BetaClusterAddOnsStateSlurmWebDataSourceModel](ctx),
+									Attributes:  map[string]schema.Attribute{},
 								},
 								"torchpass": schema.SingleNestedAttribute{
 									Description: "State for the Model Aware TorchPass add-on.",

@@ -63,6 +63,7 @@ type BetaClusterAddOnsConfigDataSourceModel struct {
 	Dashboard customfield.NestedObject[BetaClusterAddOnsConfigDashboardDataSourceModel] `tfsdk:"dashboard" json:"dashboard,computed"`
 	Headlamp  customfield.NestedObject[BetaClusterAddOnsConfigHeadlampDataSourceModel]  `tfsdk:"headlamp" json:"headlamp,computed"`
 	Ingress   customfield.NestedObject[BetaClusterAddOnsConfigIngressDataSourceModel]   `tfsdk:"ingress" json:"ingress,computed"`
+	SlurmWeb  customfield.NestedObject[BetaClusterAddOnsConfigSlurmWebDataSourceModel]  `tfsdk:"slurm_web" json:"slurm_web,computed"`
 	Torchpass customfield.NestedObject[BetaClusterAddOnsConfigTorchpassDataSourceModel] `tfsdk:"torchpass" json:"torchpass,computed"`
 }
 
@@ -78,6 +79,10 @@ type BetaClusterAddOnsConfigIngressDataSourceModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
 }
 
+type BetaClusterAddOnsConfigSlurmWebDataSourceModel struct {
+	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
+}
+
 type BetaClusterAddOnsConfigTorchpassDataSourceModel struct {
 	Enabled types.Bool `tfsdk:"enabled" json:"enabled,computed"`
 }
@@ -86,6 +91,7 @@ type BetaClusterAddOnsStateDataSourceModel struct {
 	Dashboard customfield.NestedObject[BetaClusterAddOnsStateDashboardDataSourceModel] `tfsdk:"dashboard" json:"dashboard,computed"`
 	Headlamp  customfield.NestedObject[BetaClusterAddOnsStateHeadlampDataSourceModel]  `tfsdk:"headlamp" json:"headlamp,computed"`
 	Ingress   customfield.NestedObject[BetaClusterAddOnsStateIngressDataSourceModel]   `tfsdk:"ingress" json:"ingress,computed"`
+	SlurmWeb  customfield.NestedObject[BetaClusterAddOnsStateSlurmWebDataSourceModel]  `tfsdk:"slurm_web" json:"slurm_web,computed"`
 	Torchpass customfield.NestedObject[BetaClusterAddOnsStateTorchpassDataSourceModel] `tfsdk:"torchpass" json:"torchpass,computed"`
 }
 
@@ -96,6 +102,9 @@ type BetaClusterAddOnsStateHeadlampDataSourceModel struct {
 }
 
 type BetaClusterAddOnsStateIngressDataSourceModel struct {
+}
+
+type BetaClusterAddOnsStateSlurmWebDataSourceModel struct {
 }
 
 type BetaClusterAddOnsStateTorchpassDataSourceModel struct {
