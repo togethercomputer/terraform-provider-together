@@ -75,7 +75,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 				CustomType:  timetypes.RFC3339Type{},
 			},
 			"gpu_type": schema.StringAttribute{
-				Description: `Available values: "H100_SXM", "H200_SXM", "RTX_6000_PCI", "L40_PCIE", "B200_SXM", "H100_SXM_INF".`,
+				Description: `Available values: "H100_SXM", "H200_SXM", "RTX_6000_PCI", "L40_PCIE", "B200_SXM", "H100_SXM_INF", "B300_SXM".`,
 				Computed:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive(
@@ -85,6 +85,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						"L40_PCIE",
 						"B200_SXM",
 						"H100_SXM_INF",
+						"B300_SXM",
 					),
 				},
 			},
