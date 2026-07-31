@@ -38,11 +38,6 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
-			"cuda_version": schema.StringAttribute{
-				Description:   "CUDA version for this cluster. For example, 12.5",
-				Required:      true,
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-			},
 			"gpu_type": schema.StringAttribute{
 				Description: "Type of GPU to use in the cluster\nAvailable values: \"H100_SXM\", \"H200_SXM\", \"RTX_6000_PCI\", \"L40_PCIE\", \"B200_SXM\", \"H100_SXM_INF\", \"B300_SXM\".",
 				Required:    true,
@@ -57,11 +52,6 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						"B300_SXM",
 					),
 				},
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-			},
-			"nvidia_driver_version": schema.StringAttribute{
-				Description:   "Nvidia driver version for this cluster. For example, 550. Only some combination of cuda_version and nvidia_driver_version are supported.",
-				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"region": schema.StringAttribute{
@@ -81,6 +71,21 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 			},
 			"capacity_pool_id": schema.StringAttribute{
 				Description:   "ID of the capacity pool to use for the cluster. This field is optional and only applicable if the cluster is created from a capacity pool.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
+			"cuda_version": schema.StringAttribute{
+				Description:   "Legacy CUDA selector for this cluster. Bare semantic values such as 12.5 select ubuntu-22.04; existing OS-suffixed values remain accepted for compatibility. Must be paired with nvidia_driver_version. Prefer nvidia_version_id for new integrations.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
+			"nvidia_driver_version": schema.StringAttribute{
+				Description:   "Legacy NVIDIA driver selector for this cluster. For example, 550. Must be paired with cuda_version. Prefer nvidia_version_id for new integrations.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
+			"nvidia_version_id": schema.StringAttribute{
+				Description:   "Canonical region-specific NVIDIA version ID. If cuda_version and nvidia_driver_version are also set, they must resolve to the same catalog entry.",
 				Optional:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
