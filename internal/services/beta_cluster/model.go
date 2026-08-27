@@ -235,16 +235,39 @@ type BetaClusterDeletedGPUWorkerNodesLatestRemediationModel struct {
 }
 
 type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsModel struct {
-	AlertName                 types.String                  `tfsdk:"alert_name" json:"alert_name,computed"`
-	Annotations               customfield.Map[types.String] `tfsdk:"annotations" json:"annotations,computed"`
-	ClusterID                 types.String                  `tfsdk:"cluster_id" json:"cluster_id,computed"`
-	PassiveHealthCheckAlertID types.String                  `tfsdk:"passive_health_check_alert_id" json:"passive_health_check_alert_id,computed"`
-	Severity                  types.String                  `tfsdk:"severity" json:"severity,computed"`
-	StartedAt                 timetypes.RFC3339             `tfsdk:"started_at" json:"started_at,computed" format:"date-time"`
-	TargetVm                  types.String                  `tfsdk:"target_vm" json:"target_vm,computed"`
-	InstanceID                types.String                  `tfsdk:"instance_id" json:"instance_id,computed"`
-	NodeRemediationIntentID   types.String                  `tfsdk:"node_remediation_intent_id" json:"node_remediation_intent_id,computed"`
-	ResolvedAt                timetypes.RFC3339             `tfsdk:"resolved_at" json:"resolved_at,computed" format:"date-time"`
+	AlertName                 types.String                                                                                           `tfsdk:"alert_name" json:"alert_name,computed"`
+	Annotation                customfield.NestedObject[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationModel] `tfsdk:"annotation" json:"annotation,computed"`
+	Annotations               customfield.Map[types.String]                                                                          `tfsdk:"annotations" json:"annotations,computed"`
+	ClusterID                 types.String                                                                                           `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	PassiveHealthCheckAlertID types.String                                                                                           `tfsdk:"passive_health_check_alert_id" json:"passive_health_check_alert_id,computed"`
+	Severity                  types.String                                                                                           `tfsdk:"severity" json:"severity,computed"`
+	StartedAt                 timetypes.RFC3339                                                                                      `tfsdk:"started_at" json:"started_at,computed" format:"date-time"`
+	TargetVm                  types.String                                                                                           `tfsdk:"target_vm" json:"target_vm,computed"`
+	InstanceID                types.String                                                                                           `tfsdk:"instance_id" json:"instance_id,computed"`
+	NodeRemediationIntentID   types.String                                                                                           `tfsdk:"node_remediation_intent_id" json:"node_remediation_intent_id,computed"`
+	ResolvedAt                timetypes.RFC3339                                                                                      `tfsdk:"resolved_at" json:"resolved_at,computed" format:"date-time"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationModel struct {
+	Description          types.String                                                                                                               `tfsdk:"description" json:"description,computed"`
+	SummaryLine          types.String                                                                                                               `tfsdk:"summary_line" json:"summary_line,computed"`
+	Title                types.String                                                                                                               `tfsdk:"title" json:"title,computed"`
+	SlurmNodeUnavailable customfield.NestedObject[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationSlurmNodeUnavailableModel] `tfsdk:"slurm_node_unavailable" json:"slurm_node_unavailable,computed"`
+	Xid                  customfield.NestedObject[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel]                  `tfsdk:"xid" json:"xid,computed"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationSlurmNodeUnavailableModel struct {
+	Reason types.String `tfsdk:"reason" json:"reason,computed"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel struct {
+	Events customfield.NestedObjectList[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel] `tfsdk:"events" json:"events,computed"`
+}
+
+type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel struct {
+	BetaClusterRemediationCount types.Int64  `tfsdk:"beta_cluster_remediation_count" json:"count,computed"`
+	Mnemonic                    types.String `tfsdk:"mnemonic" json:"mnemonic,computed"`
+	XidCode                     types.String `tfsdk:"xid_code" json:"xid_code,computed"`
 }
 
 type BetaClusterGPUWorkerNodesModel struct {
@@ -299,16 +322,39 @@ type BetaClusterGPUWorkerNodesLatestRemediationModel struct {
 }
 
 type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsModel struct {
-	AlertName                 types.String                  `tfsdk:"alert_name" json:"alert_name,computed"`
-	Annotations               customfield.Map[types.String] `tfsdk:"annotations" json:"annotations,computed"`
-	ClusterID                 types.String                  `tfsdk:"cluster_id" json:"cluster_id,computed"`
-	PassiveHealthCheckAlertID types.String                  `tfsdk:"passive_health_check_alert_id" json:"passive_health_check_alert_id,computed"`
-	Severity                  types.String                  `tfsdk:"severity" json:"severity,computed"`
-	StartedAt                 timetypes.RFC3339             `tfsdk:"started_at" json:"started_at,computed" format:"date-time"`
-	TargetVm                  types.String                  `tfsdk:"target_vm" json:"target_vm,computed"`
-	InstanceID                types.String                  `tfsdk:"instance_id" json:"instance_id,computed"`
-	NodeRemediationIntentID   types.String                  `tfsdk:"node_remediation_intent_id" json:"node_remediation_intent_id,computed"`
-	ResolvedAt                timetypes.RFC3339             `tfsdk:"resolved_at" json:"resolved_at,computed" format:"date-time"`
+	AlertName                 types.String                                                                                    `tfsdk:"alert_name" json:"alert_name,computed"`
+	Annotation                customfield.NestedObject[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationModel] `tfsdk:"annotation" json:"annotation,computed"`
+	Annotations               customfield.Map[types.String]                                                                   `tfsdk:"annotations" json:"annotations,computed"`
+	ClusterID                 types.String                                                                                    `tfsdk:"cluster_id" json:"cluster_id,computed"`
+	PassiveHealthCheckAlertID types.String                                                                                    `tfsdk:"passive_health_check_alert_id" json:"passive_health_check_alert_id,computed"`
+	Severity                  types.String                                                                                    `tfsdk:"severity" json:"severity,computed"`
+	StartedAt                 timetypes.RFC3339                                                                               `tfsdk:"started_at" json:"started_at,computed" format:"date-time"`
+	TargetVm                  types.String                                                                                    `tfsdk:"target_vm" json:"target_vm,computed"`
+	InstanceID                types.String                                                                                    `tfsdk:"instance_id" json:"instance_id,computed"`
+	NodeRemediationIntentID   types.String                                                                                    `tfsdk:"node_remediation_intent_id" json:"node_remediation_intent_id,computed"`
+	ResolvedAt                timetypes.RFC3339                                                                               `tfsdk:"resolved_at" json:"resolved_at,computed" format:"date-time"`
+}
+
+type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationModel struct {
+	Description          types.String                                                                                                        `tfsdk:"description" json:"description,computed"`
+	SummaryLine          types.String                                                                                                        `tfsdk:"summary_line" json:"summary_line,computed"`
+	Title                types.String                                                                                                        `tfsdk:"title" json:"title,computed"`
+	SlurmNodeUnavailable customfield.NestedObject[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationSlurmNodeUnavailableModel] `tfsdk:"slurm_node_unavailable" json:"slurm_node_unavailable,computed"`
+	Xid                  customfield.NestedObject[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel]                  `tfsdk:"xid" json:"xid,computed"`
+}
+
+type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationSlurmNodeUnavailableModel struct {
+	Reason types.String `tfsdk:"reason" json:"reason,computed"`
+}
+
+type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel struct {
+	Events customfield.NestedObjectList[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel] `tfsdk:"events" json:"events,computed"`
+}
+
+type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel struct {
+	BetaClusterRemediationCount types.Int64  `tfsdk:"beta_cluster_remediation_count" json:"count,computed"`
+	Mnemonic                    types.String `tfsdk:"mnemonic" json:"mnemonic,computed"`
+	XidCode                     types.String `tfsdk:"xid_code" json:"xid_code,computed"`
 }
 
 type BetaClusterNodeLifecycleEventsModel struct {

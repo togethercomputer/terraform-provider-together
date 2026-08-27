@@ -703,8 +703,66 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 												Description: "Alertmanager alert name.",
 												Computed:    true,
 											},
+											"annotation": schema.SingleNestedAttribute{
+												Description: "Typed content parsed from passive health check alert annotations.",
+												Computed:    true,
+												CustomType:  customfield.NewNestedObjectType[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationModel](ctx),
+												Attributes: map[string]schema.Attribute{
+													"description": schema.StringAttribute{
+														Description: "Static explanation for the alert.",
+														Computed:    true,
+													},
+													"summary_line": schema.StringAttribute{
+														Description: "Per-firing summary line parsed from the evidence annotation.",
+														Computed:    true,
+													},
+													"title": schema.StringAttribute{
+														Description: "Alert title from the Alertmanager summary annotation.",
+														Computed:    true,
+													},
+													"slurm_node_unavailable": schema.SingleNestedAttribute{
+														Description: "Details for a Slurm node unavailable passive health check alert.",
+														Computed:    true,
+														CustomType:  customfield.NewNestedObjectType[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationSlurmNodeUnavailableModel](ctx),
+														Attributes: map[string]schema.Attribute{
+															"reason": schema.StringAttribute{
+																Description: "Drain reason reported for the unavailable Slurm node.",
+																Computed:    true,
+															},
+														},
+													},
+													"xid": schema.SingleNestedAttribute{
+														Description: "Details for a DmesgXidError passive health check alert.",
+														Computed:    true,
+														CustomType:  customfield.NewNestedObjectType[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel](ctx),
+														Attributes: map[string]schema.Attribute{
+															"events": schema.ListNestedAttribute{
+																Description: "Xid events observed during the alert window.",
+																Computed:    true,
+																CustomType:  customfield.NewNestedObjectListType[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel](ctx),
+																NestedObject: schema.NestedAttributeObject{
+																	Attributes: map[string]schema.Attribute{
+																		"beta_cluster_remediation_count": schema.Int64Attribute{
+																			Description: "Number of times this Xid code appeared in the alert window.",
+																			Computed:    true,
+																		},
+																		"mnemonic": schema.StringAttribute{
+																			Description: "Driver mnemonic for the Xid code when metadata is available.",
+																			Computed:    true,
+																		},
+																		"xid_code": schema.StringAttribute{
+																			Description: "NVIDIA Xid code, such as `79`.",
+																			Computed:    true,
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
 											"annotations": schema.MapAttribute{
-												Description: "Alertmanager annotations as key-value strings.",
+												Description: "Legacy Alertmanager annotations as key-value strings.",
 												Computed:    true,
 												CustomType:  customfield.NewMapType[types.String](ctx),
 												ElementType: types.StringType,
@@ -977,8 +1035,66 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 												Description: "Alertmanager alert name.",
 												Computed:    true,
 											},
+											"annotation": schema.SingleNestedAttribute{
+												Description: "Typed content parsed from passive health check alert annotations.",
+												Computed:    true,
+												CustomType:  customfield.NewNestedObjectType[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationModel](ctx),
+												Attributes: map[string]schema.Attribute{
+													"description": schema.StringAttribute{
+														Description: "Static explanation for the alert.",
+														Computed:    true,
+													},
+													"summary_line": schema.StringAttribute{
+														Description: "Per-firing summary line parsed from the evidence annotation.",
+														Computed:    true,
+													},
+													"title": schema.StringAttribute{
+														Description: "Alert title from the Alertmanager summary annotation.",
+														Computed:    true,
+													},
+													"slurm_node_unavailable": schema.SingleNestedAttribute{
+														Description: "Details for a Slurm node unavailable passive health check alert.",
+														Computed:    true,
+														CustomType:  customfield.NewNestedObjectType[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationSlurmNodeUnavailableModel](ctx),
+														Attributes: map[string]schema.Attribute{
+															"reason": schema.StringAttribute{
+																Description: "Drain reason reported for the unavailable Slurm node.",
+																Computed:    true,
+															},
+														},
+													},
+													"xid": schema.SingleNestedAttribute{
+														Description: "Details for a DmesgXidError passive health check alert.",
+														Computed:    true,
+														CustomType:  customfield.NewNestedObjectType[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel](ctx),
+														Attributes: map[string]schema.Attribute{
+															"events": schema.ListNestedAttribute{
+																Description: "Xid events observed during the alert window.",
+																Computed:    true,
+																CustomType:  customfield.NewNestedObjectListType[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel](ctx),
+																NestedObject: schema.NestedAttributeObject{
+																	Attributes: map[string]schema.Attribute{
+																		"beta_cluster_remediation_count": schema.Int64Attribute{
+																			Description: "Number of times this Xid code appeared in the alert window.",
+																			Computed:    true,
+																		},
+																		"mnemonic": schema.StringAttribute{
+																			Description: "Driver mnemonic for the Xid code when metadata is available.",
+																			Computed:    true,
+																		},
+																		"xid_code": schema.StringAttribute{
+																			Description: "NVIDIA Xid code, such as `79`.",
+																			Computed:    true,
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
 											"annotations": schema.MapAttribute{
-												Description: "Alertmanager annotations as key-value strings.",
+												Description: "Legacy Alertmanager annotations as key-value strings.",
 												Computed:    true,
 												CustomType:  customfield.NewMapType[types.String](ctx),
 												ElementType: types.StringType,
