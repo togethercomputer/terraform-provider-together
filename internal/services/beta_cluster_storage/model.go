@@ -13,6 +13,7 @@ type BetaClusterStorageModel struct {
 	VolumeID               types.String `tfsdk:"volume_id" json:"volume_id,computed"`
 	Region                 types.String `tfsdk:"region" json:"region,required,no_refresh"`
 	VolumeName             types.String `tfsdk:"volume_name" json:"volume_name,required"`
+	InstanceClusterID      types.String `tfsdk:"instance_cluster_id" json:"instance_cluster_id,optional,no_refresh"`
 	IsLifecycleIndependent types.Bool   `tfsdk:"is_lifecycle_independent" json:"is_lifecycle_independent,optional,no_refresh"`
 	ProjectID              types.String `tfsdk:"project_id" json:"project_id,optional,no_refresh"`
 	SizeTib                types.Int64  `tfsdk:"size_tib" json:"size_tib,required"`

@@ -39,6 +39,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
+			"instance_cluster_id": schema.StringAttribute{
+				Description:   "Cluster ID to pin the volume to the same substrate as that GPU cluster.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
 			"is_lifecycle_independent": schema.BoolAttribute{
 				Description:   "When true, the shared volume is not deleted when the cluster is decommissioned.",
 				Optional:      true,
