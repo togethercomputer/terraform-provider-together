@@ -54,11 +54,6 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				},
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
-			"nvidia_version_id": schema.StringAttribute{
-				Description:   "Canonical region-specific NVIDIA version ID. If cuda_version and nvidia_driver_version are also set, they must resolve to the same catalog entry.",
-				Required:      true,
-				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
-			},
 			"region": schema.StringAttribute{
 				Description:   "Region to create the GPU cluster in. Usable regions can be found from `client.clusters.list_regions()`",
 				Required:      true,
@@ -86,6 +81,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 			},
 			"nvidia_driver_version": schema.StringAttribute{
 				Description:   "Legacy NVIDIA driver selector for this cluster. For example, 550. Must be paired with cuda_version. Prefer nvidia_version_id for new integrations.",
+				Optional:      true,
+				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+			},
+			"nvidia_version_id": schema.StringAttribute{
+				Description:   "Canonical region-specific NVIDIA version ID. If cuda_version and nvidia_driver_version are also set, they must resolve to the same catalog entry.",
 				Optional:      true,
 				PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
