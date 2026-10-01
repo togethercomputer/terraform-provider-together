@@ -39,6 +39,7 @@ resource "together_beta_cluster" "example_beta_cluster" {
   cluster_name = "cluster_name"
   gpu_type = "H100_SXM"
   num_gpus = 0
+  nvidia_version_id = "nvidia_version_id"
   region = "region"
   acceptance_tests_params = {
     dcgm_diag_level = "DCGM_DIAG_LEVEL_SHORT"
@@ -105,7 +106,6 @@ resource "together_beta_cluster" "example_beta_cluster" {
   num_preemptible_gpus = 0
   num_reserved_gpus = 0
   nvidia_driver_version = "nvidia_driver_version"
-  nvidia_version_id = "nvidia_version_id"
   oidc_config = {
     client_id = "client_id"
     group_claim = "group_claim"

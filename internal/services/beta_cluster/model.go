@@ -14,13 +14,13 @@ type BetaClusterModel struct {
 	ClusterID                types.String                                                        `tfsdk:"cluster_id" json:"cluster_id,computed"`
 	ClusterName              types.String                                                        `tfsdk:"cluster_name" json:"cluster_name,required"`
 	GPUType                  types.String                                                        `tfsdk:"gpu_type" json:"gpu_type,required"`
+	NvidiaVersionID          types.String                                                        `tfsdk:"nvidia_version_id" json:"nvidia_version_id,required,no_refresh"`
 	Region                   types.String                                                        `tfsdk:"region" json:"region,required"`
 	AutoScale                types.Bool                                                          `tfsdk:"auto_scale" json:"auto_scale,optional,no_refresh"`
 	AutoScaleMaxGPUs         types.Int64                                                         `tfsdk:"auto_scale_max_gpus" json:"auto_scale_max_gpus,optional,no_refresh"`
 	CapacityPoolID           types.String                                                        `tfsdk:"capacity_pool_id" json:"capacity_pool_id,optional"`
 	CudaVersion              types.String                                                        `tfsdk:"cuda_version" json:"cuda_version,optional"`
 	NvidiaDriverVersion      types.String                                                        `tfsdk:"nvidia_driver_version" json:"nvidia_driver_version,optional"`
-	NvidiaVersionID          types.String                                                        `tfsdk:"nvidia_version_id" json:"nvidia_version_id,optional,no_refresh"`
 	ProjectID                types.String                                                        `tfsdk:"project_id" json:"project_id,optional"`
 	ReservationStartTime     timetypes.RFC3339                                                   `tfsdk:"reservation_start_time" json:"reservation_start_time,optional" format:"date-time"`
 	SlurmImage               types.String                                                        `tfsdk:"slurm_image" json:"slurm_image,optional,no_refresh"`
