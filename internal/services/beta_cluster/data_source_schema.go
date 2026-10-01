@@ -635,7 +635,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 																CustomType:  customfield.NewNestedObjectListType[BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsDataSourceModel](ctx),
 																NestedObject: schema.NestedAttributeObject{
 																	Attributes: map[string]schema.Attribute{
-																		"beta_cluster_remediation_count": schema.Int64Attribute{
+																		"cluster_remediation_count": schema.Int64Attribute{
 																			Description: "Number of times this Xid code appeared in the alert window.",
 																			Computed:    true,
 																		},
@@ -967,7 +967,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 																CustomType:  customfield.NewNestedObjectListType[BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsDataSourceModel](ctx),
 																NestedObject: schema.NestedAttributeObject{
 																	Attributes: map[string]schema.Attribute{
-																		"beta_cluster_remediation_count": schema.Int64Attribute{
+																		"cluster_remediation_count": schema.Int64Attribute{
 																			Description: "Number of times this Xid code appeared in the alert window.",
 																			Computed:    true,
 																		},

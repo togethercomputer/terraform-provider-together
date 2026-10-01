@@ -265,9 +265,9 @@ type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidM
 }
 
 type BetaClusterDeletedGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel struct {
-	BetaClusterRemediationCount types.Int64  `tfsdk:"beta_cluster_remediation_count" json:"count,computed"`
-	Mnemonic                    types.String `tfsdk:"mnemonic" json:"mnemonic,computed"`
-	XidCode                     types.String `tfsdk:"xid_code" json:"xid_code,computed"`
+	ClusterRemediationCount types.Int64  `tfsdk:"cluster_remediation_count" json:"count,computed"`
+	Mnemonic                types.String `tfsdk:"mnemonic" json:"mnemonic,computed"`
+	XidCode                 types.String `tfsdk:"xid_code" json:"xid_code,computed"`
 }
 
 type BetaClusterGPUWorkerNodesModel struct {
@@ -352,9 +352,9 @@ type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidModel st
 }
 
 type BetaClusterGPUWorkerNodesLatestRemediationLinkedAlertsAnnotationXidEventsModel struct {
-	BetaClusterRemediationCount types.Int64  `tfsdk:"beta_cluster_remediation_count" json:"count,computed"`
-	Mnemonic                    types.String `tfsdk:"mnemonic" json:"mnemonic,computed"`
-	XidCode                     types.String `tfsdk:"xid_code" json:"xid_code,computed"`
+	ClusterRemediationCount types.Int64  `tfsdk:"cluster_remediation_count" json:"count,computed"`
+	Mnemonic                types.String `tfsdk:"mnemonic" json:"mnemonic,computed"`
+	XidCode                 types.String `tfsdk:"xid_code" json:"xid_code,computed"`
 }
 
 type BetaClusterNodeLifecycleEventsModel struct {
