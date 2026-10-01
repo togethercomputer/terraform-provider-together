@@ -12,8 +12,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/togethercomputer/terraform-provider-together/internal/services/beta_cluster"
-	"github.com/togethercomputer/terraform-provider-together/internal/services/beta_cluster_storage"
 	"github.com/togethercomputer/together-go"
 	"github.com/togethercomputer/together-go/option"
 )
@@ -107,17 +105,11 @@ func (p *TogetherProvider) ConfigValidators(_ context.Context) []provider.Config
 }
 
 func (p *TogetherProvider) Resources(ctx context.Context) []func() resource.Resource {
-	return []func() resource.Resource{
-		beta_cluster.NewResource,
-		beta_cluster_storage.NewResource,
-	}
+	return []func() resource.Resource{}
 }
 
 func (p *TogetherProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{
-		beta_cluster.NewBetaClusterDataSource,
-		beta_cluster_storage.NewBetaClusterStorageDataSource,
-	}
+	return []func() datasource.DataSource{}
 }
 
 func NewProvider(version string) func() provider.Provider {
