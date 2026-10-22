@@ -49,6 +49,7 @@ jobs:
           private-key: ${{ secrets.STLC_WORKFLOW_APP_PRIVATE_KEY }}
           owner: togethercomputer
           repositories: terraform-provider-together
+          permission-contents: read
 
       - name: Configure auth for github
         env:

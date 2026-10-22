@@ -37,6 +37,7 @@ jobs:
           private-key: ${{ secrets.STLC_WORKFLOW_APP_PRIVATE_KEY }}
           owner: togethercomputer
           repositories: together-go-staging
+          permission-contents: read
 
       - name: Configure auth for github
         env:
@@ -89,6 +90,7 @@ jobs:
           private-key: ${{ secrets.STLC_WORKFLOW_APP_PRIVATE_KEY }}
           owner: togethercomputer
           repositories: together-go-staging
+          permission-contents: read
 
       - name: Configure auth for github
         env:
