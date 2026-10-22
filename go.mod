@@ -1,8 +1,6 @@
 module github.com/togethercomputer/terraform-provider-together
 
-go 1.26.0
-
-toolchain go1.26.10
+go 1.27.3
 
 require (
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
@@ -14,7 +12,7 @@ require (
 	github.com/hashicorp/terraform-plugin-log v0.10.0
 	github.com/tidwall/gjson v1.18.0
 	github.com/tidwall/sjson v1.2.5
-	github.com/togethercomputer/together-go v0.12.0
+	github.com/togethercomputer/together-go v0.13.0
 )
 
 require (
