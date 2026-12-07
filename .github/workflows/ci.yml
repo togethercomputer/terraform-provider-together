@@ -31,12 +31,13 @@ jobs:
 
       - name: Mint STLC app token (scoped to SDK staging repos)
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
         with:
           client-id: ${{ secrets.STLC_WORKFLOW_APP_CLIENT_ID }}
           private-key: ${{ secrets.STLC_WORKFLOW_APP_PRIVATE_KEY }}
           owner: togethercomputer
           repositories: together-go-staging
+          permission-contents: read
 
       - name: Configure auth for github
         env:
@@ -83,12 +84,13 @@ jobs:
 
       - name: Mint STLC app token (scoped to SDK staging repos)
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
         with:
           client-id: ${{ secrets.STLC_WORKFLOW_APP_CLIENT_ID }}
           private-key: ${{ secrets.STLC_WORKFLOW_APP_PRIVATE_KEY }}
           owner: togethercomputer
           repositories: together-go-staging
+          permission-contents: read
 
       - name: Configure auth for github
         env:
