@@ -5,10 +5,13 @@ name: Promote SDKs
 # next stlc build). If the direct push is blocked (e.g. org ruleset pull_request
 # without stlc-workflow-app as a bypass actor), fall back to force-pushing
 # stainless/release and opening/updating a "Release SDK updates" PR — the old
-# protection-compatible path. Manual dispatch by design: a maintainer promotes
-# the accumulated batch to cut a release; release-please then opens its version
-# PR on production.
+# protection-compatible path. Runs on push to main (e.g. after stlc-sync lands)
+# and on manual dispatch: promotes the accumulated batch so release-please can
+# open its version PR on production.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch: {}
 
 permissions:
