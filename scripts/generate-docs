@@ -23,4 +23,6 @@ linux*)
 esac
 
 go mod tidy -e
-exec -- "$EXEC" generate -rendered-provider-name "Together" -provider-name="together"
+# TypeName is "tg" (required_providers local name / resource prefix). Registry
+# source remains togethercomputer/together; -provider-name must match TypeName.
+exec -- "$EXEC" generate -rendered-provider-name "Together" -provider-name="tg"

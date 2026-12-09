@@ -7,11 +7,17 @@ import (
 	"os"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
+	"github.com/togethercomputer/terraform-provider-together/internal/providerutil"
+	"github.com/togethercomputer/terraform-provider-together/internal/services/endpoint"
+	"github.com/togethercomputer/terraform-provider-together/internal/services/endpoint_deployment"
+	"github.com/togethercomputer/terraform-provider-together/internal/services/model"
+	"github.com/togethercomputer/terraform-provider-together/internal/services/supported_model"
 	"github.com/togethercomputer/together-go"
 	"github.com/togethercomputer/together-go/option"
 )
@@ -34,7 +40,9 @@ type TogetherProviderModel struct {
 }
 
 func (p *TogetherProvider) Metadata(ctx context.Context, req provider.MetadataRequest, resp *provider.MetadataResponse) {
-	resp.TypeName = "together"
+	// Short prefix for resource/data source types (tg_endpoint, …).
+	// Registry source remains togethercomputer/together; required_providers local name is "tg".
+	resp.TypeName = "tg"
 	resp.Version = p.version
 }
 
@@ -47,6 +55,8 @@ func ProviderSchema(ctx context.Context) schema.Schema {
 			},
 			"project_id": schema.StringAttribute{
 				Optional: true,
+				Description: "Together project ID. Optional override — when omitted, the provider " +
+					"infers it from the API key via whoami (or TOGETHER_PROJECT_ID).",
 			},
 			"api_key": schema.StringAttribute{
 				Optional: true,
@@ -64,6 +74,25 @@ func (p *TogetherProvider) Configure(ctx context.Context, req provider.Configure
 	var data TogetherProviderModel
 
 	resp.Diagnostics.Append(req.Config.Get(ctx, &data)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	client, diags := ConfigureClient(ctx, data)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.DataSourceData = client
+	resp.ResourceData = client
+}
+
+// ConfigureClient builds the Together API client from provider config / env.
+// When project_id is unset, it calls whoami with the API key and caches the
+// inferred project id on the client via option.WithProjectID.
+func ConfigureClient(ctx context.Context, data TogetherProviderModel) (*together.Client, diag.Diagnostics) {
+	var diags diag.Diagnostics
 
 	opts := []option.RequestOption{}
 
@@ -73,10 +102,14 @@ func (p *TogetherProvider) Configure(ctx context.Context, req provider.Configure
 		opts = append(opts, option.WithBaseURL(o))
 	}
 
-	if !data.ProjectID.IsNull() && !data.ProjectID.IsUnknown() {
-		opts = append(opts, option.WithProjectID(data.ProjectID.ValueString()))
-	} else if o, ok := os.LookupEnv("TOGETHER_PROJECT_ID"); ok {
-		opts = append(opts, option.WithProjectID(o))
+	projectID := ""
+	projectFromConfigOrEnv := false
+	if !data.ProjectID.IsNull() && !data.ProjectID.IsUnknown() && data.ProjectID.ValueString() != "" {
+		projectID = data.ProjectID.ValueString()
+		projectFromConfigOrEnv = true
+	} else if o, ok := os.LookupEnv("TOGETHER_PROJECT_ID"); ok && o != "" {
+		projectID = o
+		projectFromConfigOrEnv = true
 	}
 
 	if !data.APIKey.IsNull() && !data.APIKey.IsUnknown() {
@@ -84,20 +117,42 @@ func (p *TogetherProvider) Configure(ctx context.Context, req provider.Configure
 	} else if o, ok := os.LookupEnv("TOGETHER_API_KEY"); ok {
 		opts = append(opts, option.WithAPIKey(o))
 	} else {
-		resp.Diagnostics.AddAttributeError(
+		diags.AddAttributeError(
 			path.Root("api_key"),
 			"Missing api_key value",
 			"The api_key field is required. Set it in provider configuration or via the \"TOGETHER_API_KEY\" environment variable.",
 		)
-		return
+		return nil, diags
 	}
 
-	client := together.NewClient(
-		opts...,
-	)
+	if !projectFromConfigOrEnv {
+		tmp := together.NewClient(opts...)
+		whoami, err := tmp.Whoami(ctx)
+		if err != nil {
+			diags.AddError(
+				"Failed to infer project_id",
+				"Could not call whoami to resolve the project for this API key: "+err.Error()+
+					". Set provider project_id or TOGETHER_PROJECT_ID, or fix API credentials.",
+			)
+			return nil, diags
+		}
+		inferred, err := providerutil.ProjectIDFromWhoami(whoami)
+		if err != nil {
+			diags.AddError(
+				"Failed to infer project_id",
+				err.Error(),
+			)
+			return nil, diags
+		}
+		projectID = inferred
+	}
 
-	resp.DataSourceData = &client
-	resp.ResourceData = &client
+	if projectID != "" {
+		opts = append(opts, option.WithProjectID(projectID))
+	}
+
+	client := together.NewClient(opts...)
+	return &client, diags
 }
 
 func (p *TogetherProvider) ConfigValidators(_ context.Context) []provider.ConfigValidator {
@@ -105,11 +160,18 @@ func (p *TogetherProvider) ConfigValidators(_ context.Context) []provider.Config
 }
 
 func (p *TogetherProvider) Resources(ctx context.Context) []func() resource.Resource {
-	return []func() resource.Resource{}
+	return []func() resource.Resource{
+		endpoint.NewResource,
+		endpoint_deployment.NewResource,
+		model.NewResource,
+	}
 }
 
 func (p *TogetherProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{}
+	return []func() datasource.DataSource{
+		endpoint.NewDataSource,
+		supported_model.NewDataSource,
+	}
 }
 
 func NewProvider(version string) func() provider.Provider {

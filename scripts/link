@@ -12,6 +12,15 @@ echo "==> Replacing Go SDK with $REPLACEMENT"
 if [[ -d "$REPLACEMENT" ]] || go list -m "$REPLACEMENT" >/dev/null; then
     go mod edit -replace github.com/togethercomputer/together-go="$REPLACEMENT"
     go mod tidy -e
+
+    # Staging SDK branches can lag the provider (e.g. together-go-staging@next
+    # resolving to a pre-Endpoint Stainless stub). Keep the replace only when
+    # the linked module still compiles this repo; otherwise fall back to go.mod.
+    if ! go build ./... >/dev/null 2>&1; then
+        echo "==> Linked SDK does not compile this provider; dropping replace and using go.mod"
+        go mod edit -dropreplace github.com/togethercomputer/together-go
+        go mod tidy -e
+    fi
 else
     echo "Skipping Go SDK replacement (branch may not exist on Go SDK)"
 fi

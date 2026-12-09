@@ -57,6 +57,10 @@ This library uses the standard gofmt code formatter:
 $ ./scripts/format
 ```
 
-## Running Tests
+## Generating docs
 
-To run schema tests,
+Registry markdown under `docs/` is produced from the provider schemas:
+
+```sh
+$ ./scripts/generate-docs
+```

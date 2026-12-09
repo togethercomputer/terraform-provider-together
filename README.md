@@ -3,8 +3,6 @@
 The [Together Terraform provider](https://registry.terraform.io/providers/togethercomputer/together/latest/docs) provides convenient access to
 the [Together REST API](https://docs.together.ai/) from Terraform.
 
-It is generated with [Stainless](https://www.stainless.com/).
-
 ## Requirements
 
 This provider requires Terraform CLI 1.0 or later. You can [install it for your system](https://developer.hashicorp.com/terraform/install)
@@ -20,7 +18,7 @@ Add the following to your `main.tf` file:
 # Declare the provider and version
 terraform {
   required_providers {
-    together = {
+    tg = {
       source  = "togethercomputer/together"
       version = "~> 0.0.1"
     }
@@ -28,22 +26,54 @@ terraform {
 }
 
 # Initialize the provider
-provider "together" {
-  # Together project ID
-  project_id = "My Project ID" # or set TOGETHER_PROJECT_ID env variable
-  api_key = "My API Key" # or set TOGETHER_API_KEY env variable
+provider "tg" {
+  # Prefer env var: TOGETHER_API_KEY
+  # project_id is optional — inferred from the API key via whoami
+  api_key = "My API Key"
 }
 
-# Configure a resource
+# Look up a Together-hosted model + certified deploy profile
+data "tg_supported_model" "llama" {
+  name = "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo"
+}
 
+# Create a dedicated endpoint
+resource "tg_endpoint" "demo" {
+  name = "tf-demo-endpoint"
+  # Optional: visibility = "VISIBILITY_INTERNAL"  # omit = API default
+}
+
+# Deploy a model and set its relative live-traffic weight.
+# Optional PreferConfigured `name` base (API gets name-<suffix>). Omit for td-<suffix> + swap.
+resource "tg_endpoint_deployment" "primary" {
+  endpoint_id    = tg_endpoint.demo.id
+  name           = "primary" # PreferConfigured base; omit for managed td-<suffix> + swap
+  traffic_weight = 1         # relative; siblings need not sum to 1 — API normalizes
+
+  model  = data.tg_supported_model.llama.model
+  config = data.tg_supported_model.llama.config # pins config revision
+
+  # Optional: inactive_timeout = 60
+  # Optional: max_concurrent_requests_per_replica = "8"
+  # Optional placement — exactly one of profile or inline:
+  # placement = { profile = "pp_..." }
+  # placement = { inline = { regions = ["us-oregon"], constraint = "ENFORCEMENT_PREFERRED" } }
+  # With name omitted: model/config/placement changes → zero-downtime swap
+
+  autoscaling = {
+    min_replicas      = 1
+    max_replicas      = 2
+    scale_down_window = "5m"
+    # scale_up_window / scale_to_zero_window / scaling_metrics / scale_up / scale_down also supported
+  }
+}
 ```
 
 <!-- x-release-please-end -->
 
 Initialize your project by running `terraform init` in the directory.
 
-Additional examples can be found in the [./examples](./examples) folder within this repository, and you can
-refer to the full documentation on [the Terraform Registry](https://registry.terraform.io/providers/togethercomputer/together/latest/docs).
+Concrete examples live under [./examples](./examples): provider block, `tg_endpoint` (visibility / `ip_allowlist`), `tg_endpoint_deployment` (PreferConfigured name + managed suffix, traffic, autoscaling, placement XOR, config pin, concurrency, timeouts / `wait_for_ready`), and [multi-deployment / `for_each`](./examples/multi-deployment). Full schema docs are on the [Terraform Registry](https://registry.terraform.io/providers/togethercomputer/together/latest/docs).
 
 ### Provider Options
 
@@ -53,7 +83,29 @@ If an environment variable is provided, then the option does not need to be set 
 | Property   | Environment variable  | Required | Default value |
 | ---------- | --------------------- | -------- | ------------- |
 | api_key    | `TOGETHER_API_KEY`    | true     | —             |
-| project_id | `TOGETHER_PROJECT_ID` | false    | —             |
+| project_id | `TOGETHER_PROJECT_ID` | false    | inferred via whoami |
+
+Use the local name `tg` in `required_providers` and `provider "tg"`. The registry source remains `togethercomputer/together`.
+
+### Resources / data sources
+
+| Type | Kind | Purpose |
+| ---- | ---- | ------- |
+| `tg_endpoint` | resource + data source | Create or look up a dedicated endpoint (optional `visibility`) |
+| `tg_endpoint_deployment` | resource | Deploy a model under an endpoint; required relative `traffic_weight` (0 ok; API normalizes) |
+| `tg_model` | resource | Register a custom project model |
+| `tg_supported_model` | data source | Look up a Together-hosted model + certified `model`/`config` |
+
+Notes that match the current implementation:
+
+- Endpoint `name` is immutable after create — renaming fails at **plan** time (no RequiresReplace/recreate). Bare vs project-qualified forms of the same name are equal.
+- Deployment optional `name` is a PreferConfigured base when set (never plans Unknown/rewritten name; API uses `name-<suffix>`; model/config/placement → zero-downtime swap under the same base). Omit `name` for provider-managed `td-<suffix>` with the same swap. Import keeps the remote name verbatim until the next swap.
+- There is no separate traffic-split resource; set `traffic_weight` on each `tg_endpoint_deployment`.
+- `etag` is not a Terraform attribute (provider private state only).
+- Destroy of a deployment: scale all targets (swap sides + primary) to `0`/`0` → parallel drain → DELETE sides before primary (bounded by `timeouts.delete`, default `45m`; 409/412 retries). No traffic-split patch — backend clears on delete.
+- Destroy of an endpoint: clear traffic, wait for already-draining children; **does not** scale-to-zero foreign/shared `READY` deployments (fails with a listing instead).
+- Optional `wait_for_ready` on `tg_endpoint_deployment` (default `false`): when true, Create polls until `READY` / fails on `FAILED`. Swaps always wait for ready. Bounded by `timeouts.create` (default `90m`; raise for cold image pulls).
+- Deployment supports optional `placement` (profile XOR inline), `config` revision pin, `max_concurrent_requests_per_replica`, `inactive_timeout`, and autoscaling windows/metrics/scale policies.
 
 ## Semantic versioning
 
