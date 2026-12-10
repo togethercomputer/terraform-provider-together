@@ -962,6 +962,116 @@ func TestSwapDeployments_resumeMismatchedModelDiscardsAndRecreates(t *testing.T)
 	}
 }
 
+func TestSwapDeployments_resumeAbandonedReplacementDiscardsAndRecreates(t *testing.T) {
+	t.Parallel()
+
+	const (
+		wantModel  = "projects/p/models/new"
+		staleModel = wantModel // same model: only the stopped state makes it stale
+	)
+	var (
+		mu          sync.Mutex
+		deleted     []string
+		created     int
+		postedModel string
+	)
+	var staleGETs atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		switch {
+		case r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/deployments/dep_stale"):
+			// First GET is the match probe: model matches the plan, but a failed
+			// cleanup left it STOPPING at 0/0, so it can never reach READY. Later
+			// GETs are destroy drain — stopped so waitUntilDrained finishes.
+			n := staleGETs.Add(1)
+			if n == 1 {
+				_, _ = io.WriteString(w, deploymentBody("dep_stale", "DEPLOYMENT_STATE_STOPPING", staleModel, 0, 0))
+				return
+			}
+			_, _ = io.WriteString(w, deploymentBody("dep_stale", "DEPLOYMENT_STATE_STOPPED", staleModel, 0, 0))
+		case r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/deployments/dep_fresh"):
+			_, _ = io.WriteString(w, deploymentBody("dep_fresh", "DEPLOYMENT_STATE_READY", wantModel, 1, 1))
+		case r.Method == http.MethodGet && strings.HasSuffix(r.URL.Path, "/deployments/dep_old"):
+			_, _ = io.WriteString(w, deploymentBody("dep_old", "DEPLOYMENT_STATE_STOPPED", "projects/p/models/old", 0, 0))
+		case r.Method == http.MethodGet && r.URL.Path == "/v2/projects/proj/endpoints/ep_1":
+			_, _ = io.WriteString(w, endpointBody(`[{"deploymentId":"dep_old","weight":1}]`))
+		case r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/deployments"):
+			body, _ := io.ReadAll(r.Body)
+			mu.Lock()
+			created++
+			postedModel = ""
+			if strings.Contains(string(body), wantModel) {
+				postedModel = wantModel
+			}
+			mu.Unlock()
+			_, _ = io.WriteString(w, deploymentBody("dep_fresh", "DEPLOYMENT_STATE_PENDING", wantModel, 1, 1))
+		case r.Method == http.MethodPatch || r.Method == http.MethodPut:
+			if strings.Contains(r.URL.Path, "/deployments/dep_stale") {
+				_, _ = io.WriteString(w, deploymentBody("dep_stale", "DEPLOYMENT_STATE_STOPPED", staleModel, 0, 0))
+				return
+			}
+			if strings.Contains(r.URL.Path, "/deployments/dep_old") {
+				_, _ = io.WriteString(w, deploymentBody("dep_old", "DEPLOYMENT_STATE_STOPPED", "projects/p/models/old", 0, 0))
+				return
+			}
+			if r.URL.Path == "/v2/projects/proj/endpoints/ep_1" {
+				_, _ = io.WriteString(w, endpointBody(`[{"deploymentId":"dep_fresh","weight":1}]`))
+				return
+			}
+			http.Error(w, "unexpected patch", http.StatusBadRequest)
+		case r.Method == http.MethodDelete && strings.HasSuffix(r.URL.Path, "/deployments/dep_stale"):
+			mu.Lock()
+			deleted = append(deleted, "dep_stale")
+			mu.Unlock()
+			w.WriteHeader(http.StatusOK)
+			_, _ = io.WriteString(w, `{"id":"dep_stale"}`)
+		case r.Method == http.MethodDelete && strings.HasSuffix(r.URL.Path, "/deployments/dep_old"):
+			mu.Lock()
+			deleted = append(deleted, "dep_old")
+			mu.Unlock()
+			w.WriteHeader(http.StatusOK)
+			_, _ = io.WriteString(w, `{"id":"dep_old"}`)
+		default:
+			t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+	t.Cleanup(srv.Close)
+
+	client := together.NewClient(option.WithBaseURL(srv.URL), option.WithAPIKey("test"))
+	r := &Resource{client: &client}
+	priv := &memPrivate{}
+	_ = setSwapNewID(context.Background(), priv, "dep_stale")
+	_ = setSwapOldID(context.Background(), priv, "dep_old")
+	_ = setNameSuffix(context.Background(), priv, "aabbccddee")
+
+	state := swapTestModel("dep_old", "projects/p/models/old")
+	plan := swapTestModel("dep_old", wantModel)
+	plan.ID = types.StringUnknown()
+
+	_, diags := r.swapDeployments(context.Background(), &plan, state, "primary", priv)
+	if diags.HasError() {
+		t.Fatalf("swapDeployments: %v", diags)
+	}
+	if plan.ID.ValueString() != "dep_fresh" {
+		t.Fatalf("plan.id=%q want dep_fresh after discard+recreate", plan.ID.ValueString())
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if created != 1 {
+		t.Fatalf("created=%d want 1 fresh POST", created)
+	}
+	if postedModel != wantModel {
+		t.Fatalf("posted model=%q want %q", postedModel, wantModel)
+	}
+	if len(deleted) != 2 || deleted[0] != "dep_stale" || deleted[1] != "dep_old" {
+		t.Fatalf("deleted=%v want [dep_stale dep_old]", deleted)
+	}
+	if got := priv.swapNewID(t); got != "" {
+		t.Fatalf("swap_new_id=%q want cleared", got)
+	}
+}
+
 func TestCollectDestroyTargets_SidesBeforePrimary(t *testing.T) {
 	t.Parallel()
 

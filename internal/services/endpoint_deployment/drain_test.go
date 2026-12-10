@@ -45,6 +45,7 @@ func TestDeploymentDrained(t *testing.T) {
 			false,
 		},
 		{
+			// Live API refuses DELETE while STOPPING (409 failed-precondition).
 			"stopping drained",
 			&together.EndpointDeployment{
 				Status: together.DeploymentStatus{
@@ -53,7 +54,7 @@ func TestDeploymentDrained(t *testing.T) {
 				},
 				DesiredReplicas: 0,
 			},
-			true,
+			false,
 		},
 		{
 			"degraded crashloop zero replicas",

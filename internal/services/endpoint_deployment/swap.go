@@ -95,6 +95,24 @@ func clearSwapOldIDBestEffort(ctx context.Context, private providerutil.PrivateD
 	_ = setSwapOldID(ctx, private, "")
 }
 
+// replacementAbandoned reports whether an in-flight replacement can no longer
+// become READY: it is stopping, stopped or failed, or a failed cleanup already
+// scaled it to 0/0. Resuming a wait on it would block until timeouts.create
+// (seen live 2026-12-10: a replacement stopped after a create timeout stayed
+// STOPPING with 0/0 while the retry would have waited for READY).
+func replacementAbandoned(dep *together.EndpointDeployment) bool {
+	if dep == nil {
+		return false
+	}
+	switch dep.Status.State {
+	case together.DeploymentStatusStateDeploymentStateStopping,
+		together.DeploymentStatusStateDeploymentStateStopped,
+		together.DeploymentStatusStateDeploymentStateFailed:
+		return true
+	}
+	return dep.Autoscaling.MaxReplicas == 0
+}
+
 // replacementMatchesPlan reports whether an in-flight swap_new_id still matches
 // the planned replace-forcing attrs (model/config/placement). Mismatch means
 // config changed after NEW was created — discard and start a fresh swap.
@@ -213,9 +231,10 @@ func (r *Resource) swapDeployments(
 		case err != nil:
 			diags.AddError("failed to read in-flight swap replacement", err.Error())
 			return "", diags
-		case !replacementMatchesPlan(*plan, dep):
-			// Config changed after NEW was created — tear down the stale
-			// replacement and fall through to a fresh swap.
+		case !replacementMatchesPlan(*plan, dep) || replacementAbandoned(dep):
+			// Config changed after NEW was created, or a failed cleanup already
+			// scaled NEW to zero so it can never reach READY — tear down the
+			// stale replacement and fall through to a fresh swap.
 			cleanupCtx, cleanupCancel := swapCleanupContext(ctx)
 			cleanupErr := r.destroyDeploymentFully(cleanupCtx, probe)
 			cleanupCancel()

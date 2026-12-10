@@ -29,9 +29,13 @@ const (
 )
 
 // deploymentDrained reports whether a deployment has no capacity left and is
-// safe to delete. STOPPED is preferred; DEGRADED/FAILED/STOPPING/SCALING with
-// zero ready/desired/(scheduled when present) also count — crash-looping
-// deployments may never flip to STOPPED after scale-to-zero.
+// safe to delete. STOPPED is preferred; DEGRADED/FAILED/SCALING with zero
+// ready/desired/(scheduled when present) also count — crash-looping
+// deployments may never flip to STOPPED after scale-to-zero. STOPPING does not
+// count: the live API answers DELETE with 409 "deployment must be stopped or
+// failed before deletion (current state: stopping)" (2026-12-10), and a
+// deployment stopped mid-boot stayed STOPPING for minutes, longer than the
+// delete retry budget.
 func deploymentDrained(dep *together.EndpointDeployment) bool {
 	if dep == nil {
 		return false
@@ -47,8 +51,7 @@ func deploymentDrained(dep *together.EndpointDeployment) bool {
 		return false
 	}
 	switch dep.Status.State {
-	case together.DeploymentStatusStateDeploymentStateStopping,
-		together.DeploymentStatusStateDeploymentStateScaling,
+	case together.DeploymentStatusStateDeploymentStateScaling,
 		together.DeploymentStatusStateDeploymentStateDegraded,
 		together.DeploymentStatusStateDeploymentStateFailed:
 		return true
