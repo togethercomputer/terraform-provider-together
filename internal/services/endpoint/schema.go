@@ -72,12 +72,12 @@ func ResourceSchema(_ context.Context) schema.Schema {
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
+			// No UseStateForUnknown: the API bumps updatedAt on every PATCH, so an
+			// in-place update must plan this as unknown. Keeping the prior value made
+			// Terraform fail "Provider produced inconsistent result after apply".
 			"updated_at": schema.StringAttribute{
 				MarkdownDescription: "Last update timestamp (RFC3339).",
 				Computed:            true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
 			},
 		},
 	}
