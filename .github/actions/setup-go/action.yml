@@ -13,11 +13,10 @@ runs:
     - name: Verify Go SDK module is accessible
       shell: bash
       env:
-        GO_MODULE_REPO: ${{ github.repository == 'togethercomputer/terraform-provider-together-staging' && 'togethercomputer/together-go-staging' || 'togethercomputer/together-go' }}
+        GO_MODULE_REPO: togethercomputer/together-go
       run: |
         if ! git ls-remote --exit-code "https://github.com/${GO_MODULE_REPO}" >/dev/null 2>&1; then
-          echo "::error::Cannot access the Go SDK module at https://github.com/${GO_MODULE_REPO}."
-          echo "::error::If the repo is private, uncomment the 'Authenticate git for the private Go SDK repo' step in .github/workflows/ci.yml and add a GO_REPO_READ_TOKEN secret to this repo."
+          echo "::error::Cannot access the public Go SDK module at https://github.com/${GO_MODULE_REPO}."
           exit 1
         fi
 
